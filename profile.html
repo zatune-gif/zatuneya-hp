@@ -39,9 +39,8 @@ img,svg{display:block;max-width:100%}
 .pt-tight{padding-top:var(--s16)}
 .story-section{padding-bottom:var(--s16)}
 .story-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
-.story-portrait{margin:0;position:relative;padding:0 20px 20px 0}
-.story-portrait::before{content:"";position:absolute;inset:20px 0 0 20px;border-radius:var(--r-card);background:var(--teal-soft2);z-index:0}
-.story-portrait img{position:relative;z-index:1;width:100%;height:auto;border-radius:var(--r-card)}
+.story-portrait{margin:0}
+.story-portrait img{display:block;width:100%;height:auto}
 .story-main .sec-head{text-align:left;margin:0 0 var(--s8);max-width:none}
 .story-main .story-body{margin:0;max-width:600px}
 /* STORY 本文（見出しは .sec-head で中央、本文はここで左寄せ・階層化） */
@@ -83,8 +82,6 @@ img,svg{display:block;max-width:100%}
 }
 @media (max-width:680px){
   .story-portrait{max-width:280px}
-  .story-portrait{padding:0 12px 14px 0}
-  .story-portrait::before{inset:14px 0 0 12px}
 }
 @media (max-width:680px){
   :root{--s24:64px;--s20:48px;--s16:40px;--s12:32px}
@@ -149,8 +146,8 @@ img,svg{display:block;max-width:100%}
   <div class="container story-grid">
     <figure class="story-portrait">
       <picture>
-        <source type="image/webp" srcset="./assets/profile-portrait-2-340.webp 1x, ./assets/profile-portrait-2-680.webp 2x">
-        <img src="./assets/profile-portrait-2-340.jpg" srcset="./assets/profile-portrait-2-340.jpg 1x, ./assets/profile-portrait-2-680.jpg 2x" alt="ざつね屋 代表者のイラスト" width="340" height="510" decoding="async" fetchpriority="high">
+        <source type="image/webp" srcset="./assets/illust/portrait.webp 665w, ./assets/illust/portrait-2x.webp 1330w" sizes="(max-width: 680px) 280px, 340px">
+        <img src="./assets/illust/portrait.jpg" srcset="./assets/illust/portrait.jpg 665w, ./assets/illust/portrait-2x.jpg 1330w" sizes="(max-width: 680px) 280px, 340px" alt="ざつね屋 代表者のイラスト" width="665" height="640" loading="lazy" decoding="async">
       </picture>
     </figure>
     <div class="story-main">
@@ -159,7 +156,7 @@ img,svg{display:block;max-width:100%}
       <h2>なぜ、<wbr>この<wbr>サービスを<wbr>始めたか</h2>
     </div>
     <div class="story-body">
-      <p class="story-lead">パソコン講師・NPO代表・カスタマーエンジニア・DX推進担当・専門学校の担任と、9つの現場を経験する中で、ある共通の課題を繰り返し目にしてきました。</p>
+      <p class="story-lead">教育機関の講師、NPO代表、IT企業の管理職、建築会社の総務部長、DX推進担当など、9つの現場を経験する中で、ある共通の課題を繰り返し目にしてきました。</p>
       <p>「AIを使ってみたいが、何から始めたらいいかわからない」「研修を受けたが、業務では使えていない」。</p>
       <p class="story-pull">知識と実践の間に、大きな溝がある。</p>
       <p>提案だけするコンサルでもなく、システムを納品するだけの業者でもない。業務を一緒に整理して、作って、定着するまで伴走できる存在が必要だと感じ、ざつね屋を立ち上げました。</p>
@@ -174,20 +171,20 @@ img,svg{display:block;max-width:100%}
     <div class="sec-head">
       <span class="eyebrow">Why</span>
       <h2>「教えられる<wbr><span class="nwe">実装者」が、</span><wbr>業務整理から<wbr>伴走します</h2>
-      <p class="section-lead">パソコン講師から生成AIプロダクトの開発まで、9つの現場を経てきました。その一つひとつが、いまの伴走の土台になっています。</p>
+      <p class="section-lead">教育機関の講師から生成AIプロダクトの開発まで、9つの現場を経てきました。その一つひとつが、いまの伴走の土台になっています。</p>
     </div>
     <div class="why-grid">
       <div class="why-card">
         <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H12l-4 3v-3H4Z"/><path d="M8.5 10.5l2 2 4-4"/></svg></span>
         <h3>教えられる<wbr>実装者</h3>
         <p>ざつね屋では、提案にとどまらず、現場に合わせたAI指示書・手順書の作成、操作説明、運用後の改善まで一貫して対応します。教える仕事と、実際に作る仕事の両方を続けてきました。</p>
-        <span class="why-src">パソコン講師／専門学校の担任／AIプロダクト開発</span>
+        <span class="why-src">教育機関の講師／AIプロダクト開発</span>
       </div>
       <div class="why-card">
         <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 20v-1.2a3.7 3.7 0 0 0-3.7-3.7H6.2A3.7 3.7 0 0 0 2.5 18.8V20"/><circle cx="9" cy="7" r="3.3"/><path d="M21.5 20v-1.2a3.7 3.7 0 0 0-2.8-3.6"/><path d="M15.5 3.9a3.3 3.3 0 0 1 0 6.4"/></svg></span>
         <h3>現場での<wbr>デジタル化推進経験</h3>
         <p>ツール導入・業務標準化を、現場で回してきた経験があります。人材育成や業務手順書づくりを通じて「人が動く仕組み」を作ってきました。導入して終わりではなく、結果が出るまで付き合います。</p>
-        <span class="why-src">NPO法人代表／IT企業の管理職／専門学校の担任</span>
+        <span class="why-src">NPO代表／IT企業の管理職／教育機関の講師</span>
       </div>
       <div class="why-card">
         <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h9M4 12h13M4 18h7"/><path d="M17 6l2.5 2.5L23 4"/></svg></span>

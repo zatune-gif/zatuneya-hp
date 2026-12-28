@@ -1007,6 +1007,16 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 .sub-hero__frame { position: relative; }
 .sub-hero--photo .sub-hero__frame { padding-bottom: 64px; }
 @media (max-width: 960px) { .sub-hero--photo .sub-hero__frame { padding-bottom: 0; } }
+/* 右側に色鉛筆の絵を置くヒーロー（サービス2ページ）。960px以下は文章の下に置く */
+.sub-hero--art .sub-hero__frame { max-width: 1200px; margin: 0 auto; padding-bottom: 64px; }
+.sub-hero__art { position: absolute; right: 32px; top: 50%; width: min(46%, 540px); transform: translateY(calc(-50% - 32px)); }
+.sub-hero__art--laptop { width: min(38%, 440px); }
+.sub-hero__art img { display: block; width: 100%; height: auto; }
+@media (max-width: 960px) {
+  .sub-hero--art .sub-hero__frame { padding-bottom: 16px; }
+  .sub-hero__art { position: static; transform: none; width: min(100% - 36px, 560px); margin: 32px auto 0; }
+  .sub-hero__art--laptop { width: min(100% - 36px, 420px); }
+}
 .sub-hero__inner {
   position: relative; z-index: 1; max-width: 1120px; margin: 0 auto;
   padding: 0 var(--hero-gutter); text-align: left;
@@ -1030,7 +1040,7 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 }
 .sub-hero .rule-accent { margin: 24px 0 0; }
 .sub-hero .headline-accent { color: inherit; }
-.sub-hero:not(.sub-hero--photo):not(:has(.skyline-illust)) { padding-bottom: var(--hero-pb); }
+.sub-hero:not(.sub-hero--photo):not(.sub-hero--art):not(:has(.skyline-illust)) { padding-bottom: var(--hero-pb); }
 .sub-hero .hero-cta { justify-content: flex-start; margin-top: 24px; }
 /* ページ固有：サービスページの対象者ピル（リード文・区切り線の下） */
 .svc-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
