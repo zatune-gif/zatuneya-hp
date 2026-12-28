@@ -84,10 +84,10 @@
 .top-services .top-art img{width:100%}
 .top-services{padding-bottom:48px}
 
-/* 6. 代表（画像の下端を次の帯との境目にそろえる） */
-.top-profile .top-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"art text";gap:64px;padding-top:40px}
-.top-profile .top-text{grid-area:text;align-self:center;padding-bottom:40px}
-.top-profile .top-art{grid-area:art;align-self:end}
+/* 6. 代表（絵と文章は上下の真ん中でそろえる） */
+.top-profile .top-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"art text";align-items:center;gap:64px;padding-top:32px;padding-bottom:80px}
+.top-profile .top-text{grid-area:text}
+.top-profile .top-art{grid-area:art}
 .top-profile .top-art img{width:100%}
 .top-profile .top-text p{margin-top:24px;max-width:600px}
 .top-profile .top-more{margin-top:16px}
@@ -125,8 +125,8 @@
   .top-services h3{font-size:26px}
   .top-services{padding-bottom:16px}
   .top-services .top-art{margin-top:24px}
-  .top-profile .top-wrap{display:flex;flex-direction:column;gap:24px;padding-top:48px}
-  .top-profile .top-text{align-self:stretch;padding-bottom:0}
+  .top-profile .top-wrap{display:flex;flex-direction:column;gap:24px;padding-top:48px;padding-bottom:40px}
+  .top-profile .top-text{align-self:stretch}
   .top-profile .top-art{align-self:center;width:min(100%,280px)}
 }
 </style>
