@@ -23,10 +23,6 @@
 /* ============================================================
    ざつね屋 — profile.html  (design system shared with index.html)
    ============================================================ */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text)}
-h1,h2,h3,h4{font-family:'Noto Sans JP',sans-serif;font-weight:900;color:var(--heading);margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
@@ -43,8 +39,8 @@ img,svg{display:block;max-width:100%}
 .pt-tight{padding-top:var(--s16)}
 .story-section{padding-bottom:var(--s16)}
 .story-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
-.story-portrait{margin:0;position:relative}
-.story-portrait::before{content:"";position:absolute;inset:20px -20px -20px 20px;border-radius:var(--r-card);background:var(--teal-soft2);z-index:0}
+.story-portrait{margin:0;position:relative;padding:0 20px 20px 0}
+.story-portrait::before{content:"";position:absolute;inset:20px 0 0 20px;border-radius:var(--r-card);background:var(--teal-soft2);z-index:0}
 .story-portrait img{position:relative;z-index:1;width:100%;height:auto;border-radius:var(--r-card)}
 .story-main .sec-head{text-align:left;margin:0 0 var(--s8);max-width:none}
 .story-main .story-body{margin:0;max-width:600px}
@@ -87,14 +83,12 @@ img,svg{display:block;max-width:100%}
 }
 @media (max-width:680px){
   .story-portrait{max-width:280px}
-  .story-portrait::before{inset:14px -12px -14px 12px}
+  .story-portrait{padding:0 12px 14px 0}
+  .story-portrait::before{inset:14px 0 0 12px}
 }
 @media (max-width:680px){
   :root{--s24:64px;--s20:48px;--s16:40px;--s12:32px}
   .container{padding:0 20px}
-}
-@media (max-width:400px){
-  .cv-cta-row .btn{width:100%}
 }
 </style>
 </head>
@@ -132,8 +126,7 @@ img,svg{display:block;max-width:100%}
 <main>
 
 <!-- ================= PAGE HERO ================= -->
-<section class="sub-hero hero-diagonal">
-  <img class="corner-diagonal" src="./assets/corner-diagonal.svg" alt="" width="400" height="260" aria-hidden="true">
+<section class="sub-hero">
   <div class="sub-hero__inner">
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="./index.html">トップ</a><span class="breadcrumb-sep">›</span>
@@ -149,7 +142,6 @@ img,svg{display:block;max-width:100%}
         <a class="btn btn-outline" href="#about"><span class="btn__label">経歴を<wbr>見る</span></a>
       </div>
   </div>
-  <img class="skyline-illust" src="./assets/skyline.svg" alt="" width="1440" height="140" aria-hidden="true">
 </section>
 
 <!-- ================= 事業を始めた理由 ================= -->
@@ -195,7 +187,7 @@ img,svg{display:block;max-width:100%}
         <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 20v-1.2a3.7 3.7 0 0 0-3.7-3.7H6.2A3.7 3.7 0 0 0 2.5 18.8V20"/><circle cx="9" cy="7" r="3.3"/><path d="M21.5 20v-1.2a3.7 3.7 0 0 0-2.8-3.6"/><path d="M15.5 3.9a3.3 3.3 0 0 1 0 6.4"/></svg></span>
         <h3>現場での<wbr>デジタル化推進経験</h3>
         <p>ツール導入・業務標準化を、現場で回してきた経験があります。人材育成や業務手順書づくりを通じて「人が動く仕組み」を作ってきました。導入して終わりではなく、結果が出るまで付き合います。</p>
-        <span class="why-src">NPO法人代表／企業の課長職／専門学校の担任</span>
+        <span class="why-src">NPO法人代表／IT企業の管理職／専門学校の担任</span>
       </div>
       <div class="why-card">
         <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h9M4 12h13M4 18h7"/><path d="M17 6l2.5 2.5L23 4"/></svg></span>
@@ -235,27 +227,22 @@ img,svg{display:block;max-width:100%}
 </section>
 
 <!-- ================= CTA ================= -->
-<section class="section cv-section">
-  <div class="container">
-    <div class="cv-card">
-      <div class="cv-topbar"></div>
-      <div class="cv-inner">
-        <span class="cv-tag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>CONTACT ─ 無料</span>
-        <h2>まずは<wbr>お気軽に<wbr>ご相談ください</h2>
-        <p class="lead">「うちの業務でも使えるか？」の段階で大丈夫です。相談・お見積りはすべて無料です。</p>
-        <div class="cv-cta-row">
-          <a class="btn btn-primary" href="./contact.html">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
-            <span class="btn__label">お問い合わせ</span>
-          </a>
-          <a class="btn btn-teal" href="https://ai-shindan-zatuneya.netlify.app/">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            AI診断してみる
-          </a>
-        </div>
-        <p class="cv-foot">返信は2営業日以内です。しつこい営業連絡はいたしません。</p>
+<section class="top-contact" id="contact">
+  <div class="top-wrap">
+    <div class="top-text">
+      <p class="top-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>CONTACT ─ 無料</p>
+      <h2>まずは<wbr>お気軽に<wbr>ご相談ください</h2>
+      <p>「うちの業務でも使えるか？」の段階で大丈夫です。相談・お見積りはすべて無料です。</p>
+      <div class="cv-cta-row">
+        <a class="btn btn-primary" href="./contact.html"><span class="btn__label">お問い<wbr>合わせ</span></a>
+        <a class="btn btn-teal" href="https://ai-shindan-zatuneya.netlify.app/"><span class="btn__label">AI診断<wbr>してみる</span></a>
       </div>
+      <p class="top-foot">返信は2営業日以内です。しつこい営業連絡はいたしません。</p>
     </div>
+    <picture class="top-art">
+      <source type="image/webp" srcset="assets/illust/contact.webp 1036w, assets/illust/contact-2x.webp 2072w" sizes="(max-width: 768px) 100vw, 520px">
+      <img src="assets/illust/contact.jpg" srcset="assets/illust/contact.jpg 1036w, assets/illust/contact-2x.jpg 2072w" sizes="(max-width: 768px) 100vw, 520px" width="1036" height="800" alt="お茶を置いて話を聞くイラスト" loading="lazy" decoding="async">
+    </picture>
   </div>
 </section>
 

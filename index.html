@@ -92,15 +92,7 @@
 .top-profile .top-text p{margin-top:24px;max-width:600px}
 .top-profile .top-more{margin-top:16px}
 
-/* 8. お問い合わせ（絵の縁が地の色に溶けるので、上下の余白なしで置く） */
-.top-contact{background:var(--contact-bg)}
-/* 右の絵は右端がぼけていないので、画面の右端まで届かせる。文字の左端は他の区画と同じ線 */
-.top-contact .top-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px;align-items:center;max-width:none;padding-left:max(32px,calc((100% - 1200px) / 2 + 32px));padding-right:0}
-.top-contact .top-text{padding:32px 0}
-.top-contact .top-text p{margin-top:16px}
-.top-contact .btn{margin-top:32px}
-.top-contact .top-art img{width:100%}
-.home .site-footer{margin-top:0}
+/* 8. お問い合わせの区画は style.css（下層ページと共通） */
 
 @media (max-width:900px){
   .top-works ul{grid-template-columns:minmax(0,1fr);max-width:420px;gap:32px}
@@ -136,10 +128,6 @@
   .top-profile .top-wrap{display:flex;flex-direction:column;gap:24px;padding-top:48px}
   .top-profile .top-text{align-self:stretch;padding-bottom:0}
   .top-profile .top-art{align-self:center;width:min(100%,280px)}
-  .top-contact .top-wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 18px}
-  .top-contact .top-art{order:-1;margin:0 -18px}
-  .top-contact .top-text{padding:24px 0 48px}
-  .top-contact .btn{width:100%}
 }
 </style>
 <script type="application/ld+json">

@@ -20,18 +20,73 @@
 <link rel="preload" href="assets/fonts/NotoSansJP-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <style>
-/* 下層ページ共通ヒーローは style.css の .sub-hero */
-.works-section{padding:64px 24px}
-.works-section--own{background:var(--bg);padding-top:80px;padding-bottom:80px}
-.works-section .container{max-width:1040px}
-.works-section--own + .cv-section{padding-top:24px}
+/* 開発実績。色・書体・ボタン・お問い合わせの区画は style.css が正本 */
+.works-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.works h1,.works h2,.works h3,.works h4{color:var(--ink);letter-spacing:0}
+.works img{display:block}
+.works-head{padding-top:56px}
+.works-head h1{font-size:52px;line-height:1.4}
+.works-head p{margin-top:8px;font-size:18px}
 
-/* ─── CV section (CTA) ─── */
-.cv-section .btn-primary:hover,.svc-cta-row .btn-primary:hover{background:var(--orange-dk);transform:translateY(-2px);box-shadow:var(--sh-orange-h)}
+/* 実績3件：同じ大きさ。2件目は左右を入れ替える */
+.work-case{padding:96px 0}
+.work-case .works-wrap{display:grid;grid-template-columns:minmax(0,514px) minmax(0,1fr);gap:64px;align-items:center}
+.work-case--reverse{background:var(--pale)}
+.work-case--reverse .works-wrap{grid-template-columns:minmax(0,1fr) minmax(0,514px)}
+.work-case--reverse .works-img{order:2}
+.work-case .works-img img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.work-case__label{font-family:var(--font-head);font-weight:700}
+.work-case h2{font-size:36px;line-height:1.4;margin-top:4px}
+.works .work-case h3{color:var(--line);font-size:20px;margin-top:24px}
+.work-case h3+p{margin-top:4px}
 
-/* ─── 中間CTA（受託実績の直後・自社開発実績の前） ─── */
-.svc-cta-row{display:flex;flex-wrap:wrap;gap:16px}
-.works-mid-cta{justify-content:center;margin-top:48px;padding-top:40px;border-top:1px solid var(--card-line,#E1EAEC)}
+/* 技術別の開発事例 */
+.work-tech{background:var(--pale);padding:96px 0}
+.work-tech h2,.work-other h2{font-size:32px;line-height:1.4}
+.work-tech__lead{margin-top:8px}
+.work-tech ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 40px;margin-top:40px}
+.work-tech li{text-wrap:pretty}
+.work-tech .works-img img{width:100%;max-width:360px;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:left bottom}
+.work-tech .work-case__label{font-size:14px;margin-top:16px}
+.work-tech h3{font-size:22px;margin-top:4px}
+.works .work-tech h4{color:var(--line);font-size:16px;margin-top:16px}
+.work-tech h4+p{margin-top:4px}
+
+/* そのほかの自社開発：文字の左端を区切り線の左端にそろえる */
+.work-other{background:var(--ink);color:var(--white);padding:96px 0}
+.works .work-other h2,.works .work-other h3{color:var(--white)}
+.work-other ul{list-style:none;margin-top:32px}
+.work-other li{display:grid;grid-template-columns:17em minmax(0,1fr) 7em;gap:8px 32px;align-items:baseline;padding:24px 0}
+.work-other li+li{border-top:1px solid var(--line)}
+.work-other h3{font-size:19px}
+.work-other__state{font-family:var(--font-head);font-weight:700;color:var(--teal)}
+
+@media (max-width:1023px){
+  .work-case .works-wrap,.work-case--reverse .works-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .work-other li{grid-template-columns:minmax(0,1fr) auto}
+  .work-other__desc{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:900px){
+  .work-tech ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .works-wrap{padding:0 18px}
+  .works-head{padding-top:32px}
+  .works-head h1{font-size:36px}
+  .works-head p{font-size:16px}
+  .work-case{padding:48px 0}
+  .work-case .works-wrap,.work-case--reverse .works-wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  .work-case .works-img img{max-width:514px;object-position:left bottom}
+  .work-case--reverse .works-img{order:0}
+  .work-case h2{font-size:clamp(24px,calc((100vw - 36px) / 12),32px)}
+  .work-tech,.work-other{padding:64px 0}
+  .work-tech h2,.work-other h2{font-size:26px}
+}
+@media (max-width:600px){
+  .work-tech ul{grid-template-columns:minmax(0,1fr);gap:48px}
+  .work-tech .works-img img{max-width:300px}
+  .work-tech h3{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -65,508 +120,178 @@
   </div>
 </header>
 
-<main>
-  <section class="sub-hero hero-diagonal">
-    <img class="corner-diagonal" src="./assets/corner-diagonal.svg" alt="" width="400" height="260" aria-hidden="true">
-    <div class="sub-hero__inner">
-      <nav class="breadcrumb" aria-label="パンくずリスト">
-        <a href="./index.html">トップ</a><span class="breadcrumb-sep">›</span>
-        <span>開発実績</span>
-      </nav>
-      <span class="eyebrow">WORKS</span>
-      <h1 class="sub-hero__title">開発<span class="headline-accent">実績</span></h1>
-      <p class="sub-hero__lead">守秘義務のため、企業名は伏せて掲載しています。</p>
-      <span class="rule-accent" aria-hidden="true"></span>
-    </div>
-    <img class="skyline-illust" src="./assets/skyline.svg" alt="" width="1440" height="140" aria-hidden="true">
-  </section>
+<main class="works">
+  <div class="works-wrap works-head">
+    <h1>開発<wbr>実績</h1>
+    <p>守秘義務のため、企業名は伏せて掲載しています。<wbr>画面はイメージです。</p>
+  </div>
 
-  <section class="works-section">
-    <div class="container">
-      <div class="work-feature-list">
-
-        <article class="work-feature" id="work-01">
-          <div class="work-feature__head">
-            <span class="step-badge-solid">01</span>
-            <h2 class="work-feature__catch">見積づく<span class="nwe">りが、</span><span class="headline-accent--orange"><wbr>毎回<wbr>一<span class="nwe">苦労。</span></span></h2>
-          </div>
-          <div class="work-feature__tag-row"><span class="work-tag work-tag--client">クライアントの依頼で開発</span></div>
-          <p class="work-feature__name">アパレル資材卸・OEM業者向け 見積・請求管理システム</p>
-          <div class="work-feature__body">
-            <div class="work-feature__content">
-              <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11"/><path d="M13 3l5 5h-5V3Z"/><path d="M8 9.5h3M8 13h4.5M8 16.5h2"/><circle cx="16" cy="16" r="3.2"/><path d="M18.4 18.4 21 21"/></svg></span>
-              <div class="work-feature__content-text">
-                <span class="work-feature__label">開発内容</span>
-                <p class="work-feature__text">複数の仕入れ先（6社）の商品データ（883品番・24,923件のバリエーション）を統合管理。品番を選ぶだけで単価・加工費（印刷単価・製版費等）を自動算出する見積作成の仕組みを構築。会計ソフトと連携し、見積書・請求書の下書きを自動作成。自動テスト1,260件PASSで品質を確認しています。</p>
-              </div>
-            </div>
-            <div class="work-feature__visual mock-stage" aria-hidden="true">
-              <div class="mock-laptop">
-                <div class="mock-laptop__screen">
-                  <svg viewBox="0 0 320 200" focusable="false">
-                    <rect class="mk-side" width="58" height="200"/>
-                    <rect class="mk-deep" x="10" y="14" width="38" height="8" rx="2"/>
-                    <rect class="mk-teal" x="7" y="34" width="44" height="14" rx="3"/>
-                    <rect class="mk-line" x="12" y="58" width="32" height="6" rx="3"/>
-                    <rect class="mk-line" x="12" y="74" width="26" height="6" rx="3"/>
-                    <rect class="mk-line" x="12" y="90" width="34" height="6" rx="3"/>
-                    <rect class="mk-line" x="12" y="106" width="28" height="6" rx="3"/>
-                    <rect class="mk-dark" x="70" y="14" width="96" height="9" rx="2"/>
-                    <rect class="mk-frame" x="214" y="10" width="94" height="16" rx="8"/>
-                    <rect class="mk-soft" x="70" y="36" width="238" height="14" rx="3"/>
-                    <rect class="mk-deep mk-faint" x="76" y="40" width="30" height="6" rx="3"/>
-                    <rect class="mk-deep mk-faint" x="122" y="40" width="46" height="6" rx="3"/>
-                    <rect class="mk-deep mk-faint" x="210" y="40" width="30" height="6" rx="3"/>
-                    <rect class="mk-deep mk-faint" x="262" y="40" width="30" height="6" rx="3"/>
-                    <rect class="mk-line" x="76" y="59" width="34" height="6" rx="3"/><rect class="mk-line" x="122" y="59" width="70" height="6" rx="3"/><rect class="mk-mute" x="210" y="59" width="36" height="6" rx="3"/><rect class="mk-mute" x="262" y="59" width="38" height="6" rx="3"/>
-                    <rect class="mk-side" x="70" y="71" width="238" height="1"/>
-                    <rect class="mk-line" x="76" y="77" width="30" height="6" rx="3"/><rect class="mk-line" x="122" y="77" width="58" height="6" rx="3"/><rect class="mk-mute" x="210" y="77" width="36" height="6" rx="3"/><rect class="mk-mute" x="262" y="77" width="38" height="6" rx="3"/>
-                    <rect class="mk-osoft" x="70" y="89" width="238" height="16" rx="3"/>
-                    <rect class="mk-line" x="76" y="94" width="34" height="6" rx="3"/><rect class="mk-line" x="122" y="94" width="76" height="6" rx="3"/><rect class="mk-mute" x="210" y="94" width="36" height="6" rx="3"/><rect class="mk-orange" x="262" y="94" width="38" height="6" rx="3"/>
-                    <rect class="mk-line" x="76" y="113" width="34" height="6" rx="3"/><rect class="mk-line" x="122" y="113" width="64" height="6" rx="3"/><rect class="mk-mute" x="210" y="113" width="36" height="6" rx="3"/><rect class="mk-mute" x="262" y="113" width="38" height="6" rx="3"/>
-                    <rect class="mk-side" x="70" y="125" width="238" height="1"/>
-                    <rect class="mk-line" x="76" y="131" width="28" height="6" rx="3"/><rect class="mk-line" x="122" y="131" width="72" height="6" rx="3"/><rect class="mk-mute" x="210" y="131" width="36" height="6" rx="3"/><rect class="mk-mute" x="262" y="131" width="38" height="6" rx="3"/>
-                    <rect class="mk-side" x="70" y="143" width="238" height="1"/>
-                    <rect class="mk-line" x="76" y="149" width="34" height="6" rx="3"/><rect class="mk-line" x="122" y="149" width="54" height="6" rx="3"/><rect class="mk-mute" x="210" y="149" width="36" height="6" rx="3"/><rect class="mk-mute" x="262" y="149" width="38" height="6" rx="3"/>
-                    <rect class="mk-line" x="70" y="175" width="62" height="6" rx="3"/>
-                    <rect class="mk-teal" x="206" y="168" width="102" height="22" rx="4"/>
-                    <rect class="mk-white" x="214" y="176" width="34" height="6" rx="3"/>
-                    <rect class="mk-white" x="264" y="174" width="36" height="10" rx="2"/>
-                  </svg>
-                </div>
-                <div class="mock-laptop__base"></div>
-              </div>
-            </div>
-          </div>
-          <div class="work-solved">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 4.5a5 5 0 0 0-3 9c.5.4.8 1 .8 1.6V16h4.4v-.9c0-.6.3-1.2.8-1.6a5 5 0 0 0-3-9Z"/><path d="M12 1v1.2M4.6 4.2l.9.9M19.4 4.2l-.9.9M2 11h1.3M20.7 11H22"/></svg></span>
-            <div class="work-solved__text">
-              <span class="work-solved__label">解決した<wbr>課題</span>
-              <p class="work-solved__body">見積を作るたびに、6社分の仕入れ先ごとに紙の指示書とExcelを見比べながら、883品番・24,923件にのぼる色・サイズごとの単価を一つずつ手作業で拾っていた状態から脱却。</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-feature" id="work-02">
-          <div class="work-feature__head">
-            <span class="step-badge-solid">02</span>
-            <h2 class="work-feature__catch">資金繰<span class="nwe">りが、</span><wbr>いつも<span class="headline-accent--orange"><wbr><span class="nw">「なん</span>とな<span class="nw">く」頼み。</span></span></h2>
-          </div>
-          <div class="work-feature__tag-row"><span class="work-tag work-tag--client">クライアントの依頼で開発</span></div>
-          <p class="work-feature__name">卸売業向け 資金繰り管理ツール</p>
-          <div class="work-feature__body">
-            <div class="work-feature__content">
-              <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M7 12.5l3-3 2.5 2 4-4.5"/></svg></span>
-              <div class="work-feature__content-text">
-                <span class="work-feature__label">開発内容</span>
-                <p class="work-feature__text">会計ソフトと連携し、資金繰りの予測・損益分岐点を自動で可視化する仕組みを構築。</p>
-              </div>
-            </div>
-            <div class="work-feature__visual mock-stage" aria-hidden="true">
-              <div class="mock-laptop">
-                <div class="mock-laptop__screen">
-                  <svg viewBox="0 0 320 200" focusable="false">
-                    <rect class="mk-side" width="320" height="26"/>
-                    <rect class="mk-deep" x="12" y="9" width="70" height="8" rx="2"/>
-                    <rect class="mk-teal" x="250" y="7" width="58" height="12" rx="6"/>
-                    <rect class="mk-frame" x="12" y="36" width="92" height="34" rx="5"/><rect class="mk-line" x="20" y="44" width="40" height="5" rx="2.5"/><rect class="mk-deep" x="20" y="55" width="56" height="8" rx="2"/>
-                    <rect class="mk-frame" x="114" y="36" width="92" height="34" rx="5"/><rect class="mk-line" x="122" y="44" width="34" height="5" rx="2.5"/><rect class="mk-deep" x="122" y="55" width="48" height="8" rx="2"/>
-                    <rect class="mk-frame" x="216" y="36" width="92" height="34" rx="5"/><rect class="mk-line" x="224" y="44" width="44" height="5" rx="2.5"/><rect class="mk-orange" x="224" y="55" width="52" height="8" rx="2"/>
-                    <rect class="mk-frame" x="12" y="80" width="186" height="108" rx="6"/>
-                    <rect class="mk-side" x="22" y="102" width="166" height="1"/>
-                    <rect class="mk-side" x="22" y="126" width="166" height="1"/>
-                    <rect class="mk-side" x="22" y="150" width="166" height="1"/>
-                    <path class="mk-soft" d="M22 168 L48 150 L74 156 L100 132 L126 138 L152 112 L188 96 L188 178 L22 178Z"/>
-                    <path class="mk-stroke mk-stroke--orange mk-stroke--dash" d="M22 160 L188 112"/>
-                    <path class="mk-stroke" d="M22 168 L48 150 L74 156 L100 132 L126 138 L152 112 L188 96"/>
-                    <rect class="mk-frame" x="208" y="80" width="100" height="56" rx="6"/>
-                    <rect class="mk-soft" x="218" y="112" width="10" height="16" rx="1.5"/>
-                    <rect class="mk-soft" x="234" y="104" width="10" height="24" rx="1.5"/>
-                    <rect class="mk-teal" x="250" y="108" width="10" height="20" rx="1.5"/>
-                    <rect class="mk-teal" x="266" y="98" width="10" height="30" rx="1.5"/>
-                    <rect class="mk-orange" x="282" y="92" width="10" height="36" rx="1.5"/>
-                    <rect class="mk-frame" x="208" y="144" width="100" height="44" rx="6"/>
-                    <circle class="mk-ring" cx="232" cy="166" r="12"/>
-                    <circle class="mk-ring mk-ring--on" cx="232" cy="166" r="12" transform="rotate(-90 232 166)"/>
-                    <rect class="mk-line" x="254" y="158" width="44" height="5" rx="2.5"/>
-                    <rect class="mk-line" x="254" y="170" width="32" height="5" rx="2.5"/>
-                  </svg>
-                </div>
-                <div class="mock-laptop__base"></div>
-              </div>
-            </div>
-          </div>
-          <div class="work-solved">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 4.5a5 5 0 0 0-3 9c.5.4.8 1 .8 1.6V16h4.4v-.9c0-.6.3-1.2.8-1.6a5 5 0 0 0-3-9Z"/><path d="M12 1v1.2M4.6 4.2l.9.9M19.4 4.2l-.9.9M2 11h1.3M20.7 11H22"/></svg></span>
-            <div class="work-solved__text">
-              <span class="work-solved__label">解決した<wbr>課題</span>
-              <p class="work-solved__body">資金繰りの状況は「なんとなく大丈夫だろう」という感覚頼り。会計ソフトと別の表計算シートに数字が分かれていて、同じ内容を何度も入力し直す二重管理が常態化し、月々の数字を計画と照らし合わせる習慣もなかった状態を解消。</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="work-feature work-feature--product" id="work-03">
-          <div class="work-feature__head">
-            <span class="step-badge-solid">03</span>
-            <h2 class="work-feature__catch">一人で<wbr>回すWeb<span class="nwe">制作、</span><span class="headline-accent--orange"><wbr>抜け漏れの<wbr>不安は<wbr>尽き<span class="nwe">ない。</span></span></h2>
-          </div>
-          <div class="work-feature__tag-row"><span class="work-tag work-tag--product">ざつね屋発案の自社プロダクト（提供準備中）</span></div>
-          <p class="work-feature__name">Web制作事業者向け 業務管理プロダクト</p>
-          <div class="work-feature__body">
-            <div class="work-feature__content">
-              <span class="icon-badge-circle icon-badge-circle--md" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M6 6.3h.01M8.5 6.3h.01"/><path d="M8 14l2.5 2.5L16 11"/></svg></span>
-              <div class="work-feature__content-text">
-                <span class="work-feature__label">開発内容</span>
-                <p class="work-feature__text">一人で運営する小規模なWeb制作事業者への提供を見据えて開発中です。</p>
-                <p class="work-feature__text">コードが書けなくても、受注前のヒアリングから見積・請求書作成、デザイン案・テストサイト案のAI自動生成、公開前チェック、月次レポートまでを一つのアプリで完結できる業務管理ツールを開発。単体テスト374件・E2Eテスト21件を実施。</p>
-              </div>
-            </div>
-            <div class="work-feature__visual mock-stage" aria-hidden="true">
-              <div class="mock-laptop">
-                <div class="mock-laptop__screen">
-                  <svg viewBox="0 0 320 200" focusable="false">
-                    <rect class="mk-side" width="64" height="200"/>
-                    <rect class="mk-soft" x="6" y="12" width="52" height="18" rx="4"/>
-                    <rect class="mk-teal" x="11" y="16" width="10" height="10" rx="2"/><rect class="mk-teal" x="26" y="18" width="26" height="6" rx="3"/>
-                    <rect class="mk-mute" x="11" y="38" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="40" width="24" height="6" rx="3"/>
-                    <rect class="mk-mute" x="11" y="60" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="62" width="20" height="6" rx="3"/>
-                    <rect class="mk-mute" x="11" y="82" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="84" width="26" height="6" rx="3"/>
-                    <rect class="mk-mute" x="11" y="104" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="106" width="22" height="6" rx="3"/>
-                    <rect class="mk-mute" x="11" y="126" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="128" width="18" height="6" rx="3"/>
-                    <rect class="mk-dark" x="76" y="14" width="70" height="8" rx="2"/>
-                    <rect class="mk-line" x="96" y="44.5" width="190" height="3" rx="1.5"/>
-                    <rect class="mk-teal" x="96" y="44.5" width="142" height="3" rx="1.5"/>
-                    <circle class="mk-teal" cx="96" cy="46" r="9"/><path class="mk-check" d="M92 46l3 3 5-6"/>
-                    <circle class="mk-teal" cx="143" cy="46" r="9"/><path class="mk-check" d="M139 46l3 3 5-6"/>
-                    <circle class="mk-teal" cx="190" cy="46" r="9"/><path class="mk-check" d="M186 46l3 3 5-6"/>
-                    <circle class="mk-orange" cx="238" cy="46" r="9"/><circle class="mk-white" cx="238" cy="46" r="3"/>
-                    <circle class="mk-frame" cx="286" cy="46" r="8"/>
-                    <rect class="mk-line" x="82" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="129" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="176" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="224" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="272" y="62" width="28" height="5" rx="2.5"/>
-                    <rect class="mk-frame" x="76" y="80" width="232" height="108" rx="6"/>
-                    <rect class="mk-deep" x="86" y="91" width="50" height="7" rx="2"/>
-                    <rect class="mk-side" x="86" y="108" width="104" height="24" rx="4"/><rect class="mk-teal" x="93" y="114" width="9" height="12" rx="1.5"/><rect class="mk-line" x="108" y="117" width="62" height="6" rx="3"/>
-                    <rect class="mk-side" x="198" y="108" width="100" height="24" rx="4"/><rect class="mk-teal" x="205" y="114" width="9" height="12" rx="1.5"/><rect class="mk-line" x="220" y="117" width="56" height="6" rx="3"/>
-                    <rect class="mk-side" x="86" y="140" width="104" height="24" rx="4"/><rect class="mk-orange" x="93" y="146" width="9" height="12" rx="1.5"/><rect class="mk-line" x="108" y="149" width="52" height="6" rx="3"/>
-                    <rect class="mk-side" x="198" y="140" width="100" height="24" rx="4"/><rect class="mk-teal" x="205" y="146" width="9" height="12" rx="1.5"/><rect class="mk-line" x="220" y="149" width="60" height="6" rx="3"/>
-                    <rect class="mk-line" x="86" y="174" width="70" height="5" rx="2.5"/>
-                  </svg>
-                </div>
-                <div class="mock-laptop__base"></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="svc-cta-row works-mid-cta">
-        <a class="btn btn-primary" href="./contact.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="btn__label">お問い合わせ</span></a>
+  <section class="work-case">
+    <div class="works-wrap">
+      <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-1.webp 514w, assets/illust/laptop-1-2x.webp 1028w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
+          <img src="assets/illust/laptop-1.png" srcset="assets/illust/laptop-1.png 514w, assets/illust/laptop-1-2x.png 1028w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="514" height="347" alt="" loading="eager" decoding="async">
+        </picture>
+      <div class="work-case__text">
+        <p class="work-case__label">ご依頼を受けて開発</p>
+        <h2>見積・<wbr>請求<wbr>管理<wbr>システム</h2>
+          <h3>困りごと</h3>
+          <p>6社分の指示書とExcelを見比べ、色やサイズごとの単価を手作業で拾っていました。</p>
+          <h3>作った<wbr>仕組み</h3>
+          <p>品番を選ぶと、単価と加工費を計算します。会計ソフトとつなぎ、見積書・請求書の下書きまで作ります。</p>
       </div>
     </div>
   </section>
 
-  <section class="works-section works-section--own" id="own-products">
-    <div class="container">
-      <div class="flyer-section-head">
-        <span class="rule-accent" aria-hidden="true"></span>
-        <h2 class="flyer-section-head__title">自社開発<span class="headline-accent">実績</span></h2>
-        <p class="flyer-section-head__lead">ざつね屋の開発力を示すため、自社で企画・開発したプロダクトも紹介します。</p>
-      </div>
-      <div class="own-grid">
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1v-13Z"/><path d="M12 6.5v13"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">漢字学習アプリ</h3>
-              <span class="own-card__status">公開中</span>
-              <p class="own-card__desc">小学校で習う漢字の書き順を、なぞって練習できるWebアプリ。</p>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-side" width="70" height="200"/>
-                  <rect class="mk-deep" x="10" y="12" width="44" height="7" rx="2"/>
-                  <rect class="mk-soft" x="6" y="28" width="58" height="18" rx="3"/>
-                  <rect class="mk-frame" x="11" y="31" width="12" height="12" rx="2"/><rect class="mk-teal" x="28" y="34" width="30" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="53" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="56" width="26" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="73" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="76" width="30" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="93" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="96" width="24" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="113" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="116" width="28" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="133" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="136" width="22" height="6" rx="3"/>
-                  <rect class="mk-frame" x="11" y="153" width="12" height="12" rx="2"/><rect class="mk-line" x="28" y="156" width="30" height="6" rx="3"/>
-                  <rect class="mk-dark" x="84" y="13" width="96" height="8" rx="2"/>
-                  <rect class="mk-frame mk-frame--orange" x="84" y="32" width="130" height="152" rx="6"/>
-                  <path class="mk-guide" d="M149 38v140M90 108h118"/>
-                  <path class="mk-stroke mk-stroke--brush" d="M116 78c16-5 40-6 62-2"/>
-                  <path class="mk-stroke mk-stroke--brush" d="M150 58c3 32 1 72-6 104"/>
-                  <path class="mk-stroke mk-stroke--brush mk-faint" d="M122 124c12 5 34 7 56 2"/>
-                  <circle class="mk-orange" cx="122" cy="124" r="5"/>
-                  <rect class="mk-teal" x="226" y="32" width="82" height="20" rx="4"/>
-                  <path class="mk-white" d="M262 37v10l8-5Z"/>
-                  <rect class="mk-frame" x="226" y="62" width="82" height="70" rx="5"/>
-                  <rect class="mk-soft" x="248" y="80" width="38" height="34" rx="3"/>
-                  <circle class="mk-orange" cx="267" cy="160" r="15"/>
-                  <path class="mk-white" d="M263 153v14l11-7Z"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 5c-1.6-1.4-.4-3 1.2-2.4"/><path d="M9 12.2h.01M15 12.2h.01"/><path d="M9.5 15.8c1.4 1.2 3.6 1.2 5 0"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">育児サポートアプリ</h3>
-              <span class="own-card__status">公開中</span>
-              <p class="own-card__desc">離乳食のレシピ提案と、予防接種のスケジュール管理ができる生成AI連携アプリ。</p>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-side" width="62" height="200"/>
-                  <circle class="mk-osoft" cx="31" cy="26" r="13"/>
-                  <circle class="mk-orange" cx="31" cy="26" r="4"/>
-                  <rect class="mk-teal" x="6" y="52" width="50" height="14" rx="3"/>
-                  <rect class="mk-line" x="12" y="76" width="36" height="6" rx="3"/>
-                  <rect class="mk-line" x="12" y="92" width="30" height="6" rx="3"/>
-                  <rect class="mk-line" x="12" y="108" width="34" height="6" rx="3"/>
-                  <rect class="mk-frame" x="74" y="14" width="120" height="174" rx="6"/>
-                  <rect class="mk-dark" x="84" y="24" width="70" height="7" rx="2"/>
-                  <rect class="mk-osoft" x="84" y="40" width="100" height="70" rx="5"/>
-                  <circle class="mk-orange" cx="122" cy="76" r="7"/>
-                  <circle class="mk-teal" cx="136" cy="72" r="7"/>
-                  <circle class="mk-orange" cx="150" cy="77" r="6"/>
-                  <path class="mk-white" d="M104 78h64c-2 16-15 24-32 24s-30-8-32-24Z"/>
-                  <rect class="mk-line" x="84" y="122" width="90" height="6" rx="3"/>
-                  <rect class="mk-line" x="84" y="134" width="64" height="6" rx="3"/>
-                  <rect class="mk-teal" x="84" y="158" width="100" height="18" rx="9"/>
-                  <rect class="mk-white" x="114" y="164" width="40" height="6" rx="3"/>
-                  <rect class="mk-frame" x="204" y="14" width="104" height="174" rx="6"/>
-                  <rect class="mk-dark" x="214" y="24" width="64" height="7" rx="2"/>
-                  <rect class="mk-line" x="214" y="42" width="36" height="5" rx="2.5"/>
-                  <rect class="mk-teal" x="214" y="58" width="12" height="12" rx="2"/><path class="mk-check" d="M217 64l2.2 2.2 4-4.4"/><rect class="mk-line" x="232" y="61" width="40" height="6" rx="3"/><rect class="mk-mute" x="278" y="61" width="22" height="6" rx="3"/>
-                  <rect class="mk-frame" x="214" y="82" width="12" height="12" rx="2"/><rect class="mk-line" x="232" y="85" width="36" height="6" rx="3"/><rect class="mk-mute" x="278" y="85" width="22" height="6" rx="3"/>
-                  <rect class="mk-frame mk-frame--orange" x="214" y="106" width="12" height="12" rx="2"/><rect class="mk-line" x="232" y="109" width="42" height="6" rx="3"/><rect class="mk-mute" x="278" y="109" width="22" height="6" rx="3"/>
-                  <rect class="mk-frame" x="214" y="130" width="12" height="12" rx="2"/><rect class="mk-line" x="232" y="133" width="34" height="6" rx="3"/><rect class="mk-mute" x="278" y="133" width="22" height="6" rx="3"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5-4.5-2.5Z"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">動画<wbr>自動生成ツール</h3>
-              <span class="own-card__status">自社運用中</span>
-              <p class="own-card__desc">AIによる音声・画像生成を組み合わせ、ショート動画を自動で作るデスクトップツール。</p>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-side" width="58" height="200"/>
-                  <rect class="mk-mute" x="10" y="18" width="10" height="10" rx="2"/><rect class="mk-line" x="24" y="20" width="24" height="6" rx="3"/>
-                  <rect class="mk-mute" x="10" y="40" width="10" height="10" rx="2"/><rect class="mk-line" x="24" y="42" width="22" height="6" rx="3"/>
-                  <rect class="mk-mute" x="10" y="62" width="10" height="10" rx="2"/><rect class="mk-line" x="24" y="64" width="26" height="6" rx="3"/>
-                  <rect class="mk-mute" x="10" y="84" width="10" height="10" rx="2"/><rect class="mk-line" x="24" y="86" width="22" height="6" rx="3"/>
-                  <rect class="mk-teal" x="10" y="106" width="10" height="10" rx="2"/><rect class="mk-teal" x="24" y="108" width="24" height="6" rx="3"/>
-                  <rect class="mk-dark" x="70" y="14" width="156" height="100" rx="6"/>
-                  <circle class="mk-osoft" cx="200" cy="36" r="8"/>
-                  <path class="mk-deep" d="M70 100l38-32 24 18 30-30 64 50v2a6 6 0 0 1-6 6H76a6 6 0 0 1-6-6Z"/>
-                  <circle class="mk-white" cx="148" cy="64" r="14"/>
-                  <path class="mk-dark" d="M144 57v14l11-7Z"/>
-                  <rect class="mk-line" x="70" y="122" width="156" height="4" rx="2"/>
-                  <rect class="mk-teal" x="70" y="122" width="64" height="4" rx="2"/>
-                  <rect class="mk-soft" x="70" y="134" width="35" height="34" rx="3"/>
-                  <rect class="mk-soft" x="110" y="134" width="35" height="34" rx="3"/>
-                  <rect class="mk-frame mk-frame--orange" x="150" y="134" width="35" height="34" rx="3"/>
-                  <rect class="mk-soft" x="190" y="134" width="35" height="34" rx="3"/>
-                  <rect class="mk-frame" x="236" y="14" width="72" height="174" rx="6"/>
-                  <rect class="mk-dark" x="244" y="24" width="40" height="6" rx="2"/>
-                  <rect class="mk-soft" x="244" y="40" width="24" height="40" rx="3"/>
-                  <rect class="mk-side" x="274" y="48" width="26" height="24" rx="3"/>
-                  <rect class="mk-line" x="244" y="98" width="56" height="3" rx="1.5"/>
-                  <circle class="mk-teal" cx="268" cy="99.5" r="4"/>
-                  <rect class="mk-teal" x="244" y="160" width="56" height="18" rx="9"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">工数・<wbr>予算管理<wbr>ツール</h3>
-              <span class="own-card__status">自社運用中</span>
-              <p class="own-card__desc">Googleスプレッドシート＋Google Apps Script製。工数と単価を入力するだけで予算を自動計算し、営業日ベースのスケジュールとガントチャートも自動で作成。遅れが出たときは再スケジュールを提案します。</p>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-frame" x="10" y="14" width="134" height="174" rx="6"/>
-                  <rect class="mk-dark" x="20" y="24" width="54" height="7" rx="2"/>
-                  <rect class="mk-soft" x="16" y="40" width="122" height="14" rx="2"/>
-                  <rect class="mk-line" x="22" y="64" width="36" height="6" rx="3"/><rect class="mk-mute" x="74" y="64" width="24" height="6" rx="3"/><rect class="mk-mute" x="106" y="64" width="28" height="6" rx="3"/>
-                  <rect class="mk-side" x="16" y="78" width="122" height="1"/>
-                  <rect class="mk-line" x="22" y="88" width="30" height="6" rx="3"/><rect class="mk-mute" x="74" y="88" width="24" height="6" rx="3"/><rect class="mk-mute" x="106" y="88" width="28" height="6" rx="3"/>
-                  <rect class="mk-side" x="16" y="102" width="122" height="1"/>
-                  <rect class="mk-line" x="22" y="112" width="34" height="6" rx="3"/><rect class="mk-mute" x="74" y="112" width="24" height="6" rx="3"/><rect class="mk-mute" x="106" y="112" width="28" height="6" rx="3"/>
-                  <rect class="mk-side" x="16" y="126" width="122" height="1"/>
-                  <rect class="mk-line" x="22" y="136" width="28" height="6" rx="3"/><rect class="mk-mute" x="74" y="136" width="24" height="6" rx="3"/><rect class="mk-mute" x="106" y="136" width="28" height="6" rx="3"/>
-                  <rect class="mk-side" x="16" y="150" width="122" height="1"/>
-                  <rect class="mk-line" x="22" y="160" width="32" height="6" rx="3"/><rect class="mk-mute" x="74" y="160" width="24" height="6" rx="3"/><rect class="mk-mute" x="106" y="160" width="28" height="6" rx="3"/>
-                  <rect class="mk-frame" x="154" y="14" width="156" height="174" rx="6"/>
-                  <rect class="mk-dark" x="164" y="24" width="50" height="7" rx="2"/>
-                  <rect class="mk-line" x="200" y="42" width="16" height="5" rx="2.5"/><rect class="mk-line" x="227" y="42" width="16" height="5" rx="2.5"/><rect class="mk-line" x="254" y="42" width="16" height="5" rx="2.5"/><rect class="mk-line" x="281" y="42" width="16" height="5" rx="2.5"/>
-                  <rect class="mk-side" x="196" y="54" width="1" height="124"/><rect class="mk-side" x="223" y="54" width="1" height="124"/><rect class="mk-side" x="250" y="54" width="1" height="124"/><rect class="mk-side" x="277" y="54" width="1" height="124"/>
-                  <rect class="mk-line" x="164" y="64" width="24" height="6" rx="3"/><rect class="mk-teal" x="198" y="62" width="22" height="10" rx="3"/>
-                  <rect class="mk-line" x="164" y="88" width="24" height="6" rx="3"/><rect class="mk-orange" x="214" y="86" width="34" height="10" rx="3"/>
-                  <rect class="mk-line" x="164" y="112" width="24" height="6" rx="3"/><rect class="mk-teal" x="238" y="110" width="38" height="10" rx="3"/>
-                  <rect class="mk-line" x="164" y="136" width="24" height="6" rx="3"/><rect class="mk-deep" x="262" y="134" width="22" height="10" rx="3"/>
-                  <rect class="mk-line" x="164" y="160" width="24" height="6" rx="3"/><rect class="mk-teal" x="278" y="158" width="24" height="10" rx="3"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><path d="M6.5 19.5c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="5" cy="10" r="2.2"/><path d="M1.8 18c0-2.2 1.4-4 3.4-4.4"/><circle cx="19" cy="10" r="2.2"/><path d="M22.2 18c0-2.2-1.4-4-3.4-4.4"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">人員管理<wbr>リマインダーBot</h3>
-              <span class="own-card__status">自社運用中</span>
-              <p class="own-card__desc">チャットツール（Slack）と連携し、定期的なチェックインでチームメンバーの状態を把握。AIが分析し、アラートの度合いに応じて管理者へ通知するBot。</p>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-dark" width="74" height="200"/>
-                  <rect class="mk-white mk-faint" x="10" y="16" width="40" height="6" rx="3"/>
-                  <rect class="mk-white mk-faint" x="12" y="38" width="44" height="6" rx="3"/>
-                  <rect class="mk-white mk-faint" x="12" y="56" width="36" height="6" rx="3"/>
-                  <rect class="mk-teal" x="6" y="70" width="62" height="16" rx="3"/>
-                  <rect class="mk-white" x="12" y="75" width="38" height="6" rx="3"/>
-                  <rect class="mk-white mk-faint" x="12" y="96" width="30" height="6" rx="3"/>
-                  <circle class="mk-teal" cx="94" cy="28" r="9"/>
-                  <rect class="mk-dark" x="110" y="22" width="50" height="6" rx="2"/>
-                  <rect class="mk-line" x="166" y="22" width="16" height="6" rx="3"/>
-                  <rect class="mk-line" x="110" y="36" width="100" height="5" rx="2.5"/>
-                  <rect class="mk-line" x="110" y="46" width="84" height="5" rx="2.5"/>
-                  <rect class="mk-side" x="110" y="58" width="100" height="46" rx="4"/>
-                  <circle class="mk-mute" cx="119" cy="69" r="2.5"/><rect class="mk-line" x="126" y="66" width="56" height="5" rx="2.5"/>
-                  <circle class="mk-mute" cx="119" cy="81" r="2.5"/><rect class="mk-line" x="126" y="78" width="48" height="5" rx="2.5"/>
-                  <circle class="mk-mute" cx="119" cy="93" r="2.5"/><rect class="mk-line" x="126" y="90" width="60" height="5" rx="2.5"/>
-                  <rect class="mk-teal" x="110" y="112" width="70" height="16" rx="8"/>
-                  <circle class="mk-osoft" cx="94" cy="152" r="9"/>
-                  <rect class="mk-line" x="110" y="146" width="90" height="5" rx="2.5"/>
-                  <rect class="mk-line" x="110" y="156" width="70" height="5" rx="2.5"/>
-                  <rect class="mk-frame" x="222" y="14" width="88" height="174" rx="6"/>
-                  <rect class="mk-dark" x="230" y="24" width="56" height="6" rx="2"/>
-                  <rect class="mk-soft" x="232" y="66" width="8" height="20" rx="1.5"/>
-                  <rect class="mk-soft" x="244" y="58" width="8" height="28" rx="1.5"/>
-                  <rect class="mk-soft" x="256" y="64" width="8" height="22" rx="1.5"/>
-                  <rect class="mk-teal" x="268" y="50" width="8" height="36" rx="1.5"/>
-                  <rect class="mk-teal" x="280" y="42" width="8" height="44" rx="1.5"/>
-                  <rect class="mk-orange" x="292" y="56" width="8" height="30" rx="1.5"/>
-                  <circle class="mk-teal" cx="236" cy="110" r="5.5"/><path class="mk-check" d="M233.5 110l1.8 1.8 3.2-3.6"/><rect class="mk-line" x="246" y="107" width="52" height="6" rx="3"/>
-                  <circle class="mk-teal" cx="236" cy="132" r="5.5"/><path class="mk-check" d="M233.5 132l1.8 1.8 3.2-3.6"/><rect class="mk-line" x="246" y="129" width="46" height="6" rx="3"/>
-                  <circle class="mk-teal" cx="236" cy="154" r="5.5"/><path class="mk-check" d="M233.5 154l1.8 1.8 3.2-3.6"/><rect class="mk-line" x="246" y="151" width="50" height="6" rx="3"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="own-card">
-          <div class="own-card__head">
-            <span class="icon-badge-circle icon-badge-circle--md icon-badge-circle--white" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M6 6.3h.01M8.5 6.3h.01"/></svg></span>
-            <div class="own-card__text">
-              <h3 class="own-card__title">Web制作事業運営管理<wbr>プロダクト</h3>
-              <span class="own-card__status own-card__status--prep">提供準備中</span>
-              <p class="own-card__desc">コードが書けなくても、受注前のヒアリングから見積・請求書作成、デザイン案・テストサイト案のAI自動生成、公開前チェック、月次レポートまでを一つのアプリで完結できる業務管理ツールを開発。</p>
-              <a class="own-card__link" href="#work-03">開発の詳細は「03」をご覧ください</a>
-            </div>
-          </div>
-          <div class="own-card__visual" aria-hidden="true">
-            <div class="mock-laptop">
-              <div class="mock-laptop__screen">
-                <svg viewBox="0 0 320 200" focusable="false">
-                  <rect class="mk-side" width="64" height="200"/>
-                  <rect class="mk-soft" x="6" y="12" width="52" height="18" rx="4"/>
-                  <rect class="mk-teal" x="11" y="16" width="10" height="10" rx="2"/><rect class="mk-teal" x="26" y="18" width="26" height="6" rx="3"/>
-                  <rect class="mk-mute" x="11" y="38" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="40" width="24" height="6" rx="3"/>
-                  <rect class="mk-mute" x="11" y="60" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="62" width="20" height="6" rx="3"/>
-                  <rect class="mk-mute" x="11" y="82" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="84" width="26" height="6" rx="3"/>
-                  <rect class="mk-mute" x="11" y="104" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="106" width="22" height="6" rx="3"/>
-                  <rect class="mk-mute" x="11" y="126" width="10" height="10" rx="2"/><rect class="mk-line" x="26" y="128" width="18" height="6" rx="3"/>
-                  <rect class="mk-dark" x="76" y="14" width="70" height="8" rx="2"/>
-                  <rect class="mk-line" x="96" y="44.5" width="190" height="3" rx="1.5"/>
-                  <rect class="mk-teal" x="96" y="44.5" width="142" height="3" rx="1.5"/>
-                  <circle class="mk-teal" cx="96" cy="46" r="9"/><path class="mk-check" d="M92 46l3 3 5-6"/>
-                  <circle class="mk-teal" cx="143" cy="46" r="9"/><path class="mk-check" d="M139 46l3 3 5-6"/>
-                  <circle class="mk-teal" cx="190" cy="46" r="9"/><path class="mk-check" d="M186 46l3 3 5-6"/>
-                  <circle class="mk-orange" cx="238" cy="46" r="9"/><circle class="mk-white" cx="238" cy="46" r="3"/>
-                  <circle class="mk-frame" cx="286" cy="46" r="8"/>
-                  <rect class="mk-line" x="82" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="129" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="176" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="224" y="62" width="28" height="5" rx="2.5"/><rect class="mk-line" x="272" y="62" width="28" height="5" rx="2.5"/>
-                  <rect class="mk-frame" x="76" y="80" width="232" height="108" rx="6"/>
-                  <rect class="mk-deep" x="86" y="91" width="50" height="7" rx="2"/>
-                  <rect class="mk-side" x="86" y="108" width="104" height="24" rx="4"/><rect class="mk-teal" x="93" y="114" width="9" height="12" rx="1.5"/><rect class="mk-line" x="108" y="117" width="62" height="6" rx="3"/>
-                  <rect class="mk-side" x="198" y="108" width="100" height="24" rx="4"/><rect class="mk-teal" x="205" y="114" width="9" height="12" rx="1.5"/><rect class="mk-line" x="220" y="117" width="56" height="6" rx="3"/>
-                  <rect class="mk-side" x="86" y="140" width="104" height="24" rx="4"/><rect class="mk-orange" x="93" y="146" width="9" height="12" rx="1.5"/><rect class="mk-line" x="108" y="149" width="52" height="6" rx="3"/>
-                  <rect class="mk-side" x="198" y="140" width="100" height="24" rx="4"/><rect class="mk-teal" x="205" y="146" width="9" height="12" rx="1.5"/><rect class="mk-line" x="220" y="149" width="60" height="6" rx="3"/>
-                  <rect class="mk-line" x="86" y="174" width="70" height="5" rx="2.5"/>
-                </svg>
-              </div>
-              <div class="mock-laptop__base"></div>
-            </div>
-          </div>
-        </article>
-
+  <section class="work-case work-case--reverse">
+    <div class="works-wrap">
+      <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-2.webp 540w, assets/illust/laptop-2-2x.webp 1080w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
+          <img src="assets/illust/laptop-2.png" srcset="assets/illust/laptop-2.png 540w, assets/illust/laptop-2-2x.png 1080w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="540" height="364" alt="" loading="lazy" decoding="async">
+        </picture>
+      <div class="work-case__text">
+        <p class="work-case__label">ご依頼を受けて開発</p>
+        <h2>資金繰り<wbr>管理<wbr>ツール</h2>
+          <h3>困りごと</h3>
+          <p>会計ソフトと表計算シートに数字が分かれ、同じ内容を何度も入力していました。</p>
+          <h3>作った<wbr>仕組み</h3>
+          <p>会計ソフトとつなぎ、資金繰りの予測と損益分岐点を見えるようにしました。</p>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cv-section">
-    <div class="container">
-      <div class="cv-card">
-        <div class="cv-topbar"></div>
-        <div class="cv-inner">
-          <span class="cv-tag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>CONTACT ─ 無料</span>
-          <h2>まず<wbr><span class="nwe">30分、</span><wbr>話を<wbr>聞かせてください</h2>
-          <p class="lead">「うちの業務でも使えるか？」の段階で大丈夫です。相談・お見積りはすべて無料です。</p>
-          <div class="cv-cta-row">
-            <a class="btn btn-primary" href="./contact.html">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
-              <span class="btn__label">お問い合わせ</span>
-            </a>
-          </div>
-          <p class="cv-foot">返信は2営業日以内です。しつこい営業連絡はいたしません。</p>
-        </div>
+  <section class="work-case">
+    <div class="works-wrap">
+      <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-3.webp 515w, assets/illust/laptop-3-2x.webp 1030w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
+          <img src="assets/illust/laptop-3.png" srcset="assets/illust/laptop-3.png 515w, assets/illust/laptop-3-2x.png 1030w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="515" height="348" alt="" loading="lazy" decoding="async">
+        </picture>
+      <div class="work-case__text">
+        <p class="work-case__label">自社で開発、使用中</p>
+        <h2>工数・<wbr>予算<wbr>管理<wbr>ツール</h2>
+          <h3>作った<wbr>仕組み</h3>
+          <p>工数と単価を入力すると予算を計算し、営業日に合わせたスケジュールも自動で作ります。</p>
+          <h3>遅れが<wbr>出たとき</h3>
+          <p>スケジュールの組み直しを提案します。</p>
       </div>
     </div>
   </section>
+
+  <section class="work-tech">
+    <div class="works-wrap">
+      <h2>技術別の<wbr>開発事例</h2>
+      <p class="work-tech__lead">機能ごとに試作し、動作を検証した仕組みです。</p>
+      <ul>
+        <li>
+          <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-4.webp 514w, assets/illust/laptop-4-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
+          <img src="assets/illust/laptop-4.png" srcset="assets/illust/laptop-4.png 514w, assets/illust/laptop-4-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="投稿案の比較と予約カレンダーの画面イメージ" loading="lazy" decoding="async">
+        </picture>
+          <p class="work-case__label">試作・検証まで</p>
+          <h3>SNS投稿の<wbr>自動化</h3>
+          <h4>作った<wbr>仕組み</h4>
+          <p>投稿の案を見比べて承認すると、XとInstagramへ送信します。日時をずらした予約と、二重投稿の防止も組み込みました。</p>
+          <h4>使った<wbr>技術</h4>
+          <p>X API、Instagram Graph API、Node.js</p>
+        </li>
+        <li>
+          <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-5.webp 514w, assets/illust/laptop-5-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
+          <img src="assets/illust/laptop-5.png" srcset="assets/illust/laptop-5.png 514w, assets/illust/laptop-5-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="案件の進み具合を列で並べた画面イメージ" loading="lazy" decoding="async">
+        </picture>
+          <p class="work-case__label">試作・検証まで</p>
+          <h3>進行管理・<wbr>承認の<wbr>画面</h3>
+          <h4>作った<wbr>仕組み</h4>
+          <p>複数の案件の進み具合と、対応を待っている人を一覧で示します。確認、修正の依頼、承認まで同じ画面で行えます。</p>
+          <h4>使った<wbr>技術</h4>
+          <p>JavaScript、Node.js、PHP</p>
+        </li>
+        <li>
+          <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-6.webp 514w, assets/illust/laptop-6-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
+          <img src="assets/illust/laptop-6.png" srcset="assets/illust/laptop-6.png 514w, assets/illust/laptop-6-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="月別の利用料と上限の画面イメージ" loading="lazy" decoding="async">
+        </picture>
+          <p class="work-case__label">試作・検証まで</p>
+          <h3>AI利用料の<wbr>管理</h3>
+          <h4>作った<wbr>仕組み</h4>
+          <p>AIを使う前に費用を見積もり、決めた上限を超える処理を止めます。利用料は案件別、月別に集計します。</p>
+          <h4>使った<wbr>技術</h4>
+          <p>Claude API、Node.js</p>
+        </li>
+        <li>
+          <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-7.webp 514w, assets/illust/laptop-7-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
+          <img src="assets/illust/laptop-7.png" srcset="assets/illust/laptop-7.png 514w, assets/illust/laptop-7-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="点検項目と評価を並べた画面イメージ" loading="lazy" decoding="async">
+        </picture>
+          <p class="work-case__label">試作・検証まで</p>
+          <h3>AI生成物の<wbr>自動点検</h3>
+          <h4>作った<wbr>仕組み</h4>
+          <p>AIが作った画面や文章を、別のAIの評価とブラウザの自動操作で点検します。基準に届かないものは次の工程へ進めません。</p>
+          <h4>使った<wbr>技術</h4>
+          <p>Claude API、Playwright</p>
+        </li>
+        <li>
+          <picture class="works-img">
+          <source type="image/webp" srcset="assets/illust/laptop-8.webp 514w, assets/illust/laptop-8-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
+          <img src="assets/illust/laptop-8.png" srcset="assets/illust/laptop-8.png 514w, assets/illust/laptop-8-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="公開の工程とアクセス数の推移の画面イメージ" loading="lazy" decoding="async">
+        </picture>
+          <p class="work-case__label">試作・検証まで</p>
+          <h3>サイト公開と<wbr>レポートの<wbr>自動化</h3>
+          <h4>作った<wbr>仕組み</h4>
+          <p>承認したページを検査してから公開し、公開後の点検とアクセス数の報告まで自動で行います。</p>
+          <h4>使った<wbr>技術</h4>
+          <p>GitHub Actions、PHP、Google API、Chatwork API</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work-other">
+    <div class="works-wrap">
+      <h2>そのほかの<wbr>自社開発</h2>
+      <ul>
+        <li>
+          <h3>漢字学習<wbr>アプリ</h3>
+          <p class="work-other__desc">小学校で習う漢字の書き順を、なぞって練習できます。</p>
+          <p class="work-other__state">公開中</p>
+        </li>
+        <li>
+          <h3>育児<wbr>サポート<wbr>アプリ</h3>
+          <p class="work-other__desc">離乳食のレシピ提案と、予防接種の予定管理ができます。</p>
+          <p class="work-other__state">公開中</p>
+        </li>
+        <li>
+          <h3>動画<wbr>自動生成<wbr>ツール</h3>
+          <p class="work-other__desc">AIで音声と画像を作り、短い動画に仕上げます。</p>
+          <p class="work-other__state">自社で使用中</p>
+        </li>
+        <li>
+          <h3>人員管理の<wbr>通知<wbr>ツール</h3>
+          <p class="work-other__desc">チームの状態を定期的に確かめ、管理者へ知らせます。</p>
+          <p class="work-other__state">自社で使用中</p>
+        </li>
+        <li>
+          <h3>Web制作の<wbr>業務管理<wbr>ツール</h3>
+          <p class="work-other__desc">ヒアリングから見積、公開前の確認までを一つにまとめます。</p>
+          <p class="work-other__state">提供準備中</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+<section class="top-contact" id="contact">
+  <div class="top-wrap">
+    <div class="top-text">
+      <h2><span class="nw">まず30分、</span><br><span class="nw">話を<wbr>聞かせて<wbr>ください</span></h2>
+      <p><span class="nw">何から手をつけるかを、</span><wbr><span class="nw">一緒に考えます。</span><br>売り込みはしません。</p>
+      <a class="btn btn-primary" href="./contact.html"><span class="btn__label">お問い<wbr>合わせ</span></a>
+    </div>
+    <picture class="top-art">
+      <source type="image/webp" srcset="assets/illust/contact.webp 1036w, assets/illust/contact-2x.webp 2072w" sizes="(max-width: 768px) 100vw, 520px">
+      <img src="assets/illust/contact.jpg" srcset="assets/illust/contact.jpg 1036w, assets/illust/contact-2x.jpg 2072w" sizes="(max-width: 768px) 100vw, 520px" width="1036" height="800" alt="お茶を置いて話を聞くイラスト" loading="lazy" decoding="async">
+    </picture>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">

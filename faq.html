@@ -27,15 +27,13 @@
 /* ─── FAQ アコーディオン ─── */
 .faq-question{margin:0}
 .faq-question__btn{all:unset;display:flex;align-items:flex-start;gap:16px;width:100%;box-sizing:border-box;cursor:pointer;font:700 16px/1.7 'Noto Sans JP',sans-serif;color:var(--heading)}
-.faq-question__btn:focus-visible{outline:3px solid var(--teal-text,var(--teal-text));outline-offset:4px;border-radius:var(--r-sm)}
-.faq-question__toggle{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg,#EFF4F5);display:flex;align-items:center;justify-content:center;margin-top:4px;transition:background var(--dur) var(--ease)}
-.faq-question__toggle svg{width:14px;height:14px;stroke:var(--teal-text,var(--teal-text));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform var(--dur) var(--ease)}
-.faq-question__btn[aria-expanded="true"] .faq-question__toggle{background:var(--teal-soft,#EAF6F8)}
+.faq-question__btn:focus-visible{outline:3px solid var(--teal-text);outline-offset:4px;border-radius:var(--r-sm)}
+.faq-question__toggle{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pale);display:flex;align-items:center;justify-content:center;margin-top:4px;transition:background var(--dur) var(--ease)}
+.faq-question__toggle svg{width:14px;height:14px;stroke:var(--teal-text);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform var(--dur) var(--ease)}
+.faq-question__btn[aria-expanded="true"] .faq-question__toggle{background:var(--tint)}
 .faq-question__btn[aria-expanded="true"] .faq-question__toggle svg{transform:rotate(180deg)}
 .faq-answer[hidden]{display:none}
 
-/* ─── CV section (CTA) ─── */
-.cv-section .btn-primary:hover,.section-cta .btn-primary:hover{background:var(--orange-dk);transform:translateY(-2px);box-shadow:var(--sh-orange-h)}
 </style>
 </head>
 <body>
@@ -70,8 +68,7 @@
 </header>
 
 <main>
-  <section class="sub-hero hero-diagonal">
-    <img class="corner-diagonal" src="./assets/corner-diagonal.svg" alt="" width="400" height="260" aria-hidden="true">
+  <section class="sub-hero">
     <div class="sub-hero__inner">
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="./index.html">トップ</a><span class="breadcrumb-sep">›</span>
@@ -87,7 +84,6 @@
         <img class="sub-hero__portrait" src="./assets/portrait-illustration.jpg" alt="代表 大音のイラスト" width="96" height="96" decoding="async">
       </div>
     </div>
-    <img class="skyline-illust" src="./assets/skyline.svg" alt="" width="1440" height="140" aria-hidden="true">
   </section>
 
   <section class="section-padded">
@@ -142,25 +138,23 @@
   </section>
 
   <!-- CTA -->
-  <section class="cv-section">
-    <div class="container">
-      <div class="cv-card">
-        <div class="cv-topbar"></div>
-        <div class="cv-inner">
-          <span class="cv-tag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>CONTACT ─ 無料</span>
-          <h2>まず<wbr><span class="nwe">30分、</span><wbr>話を<wbr>聞かせてください</h2>
-          <p class="lead">「うちの業務でも使えるか？」の段階で大丈夫です。相談・お見積りはすべて無料です。</p>
-          <div class="cv-cta-row">
-            <a class="btn btn-primary" href="./contact.html">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
-              <span class="btn__label">お問い合わせ</span>
-            </a>
-          </div>
-          <p class="cv-foot">返信は2営業日以内です。しつこい営業連絡はいたしません。</p>
-        </div>
+  <section class="top-contact" id="contact">
+  <div class="top-wrap">
+    <div class="top-text">
+      <p class="top-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>CONTACT ─ 無料</p>
+      <h2><span class="nw">まず30分、</span><br><span class="nw">話を<wbr>聞かせて<wbr>ください</span></h2>
+      <p>「うちの業務でも使えるか？」の段階で大丈夫です。相談・お見積りはすべて無料です。</p>
+      <div class="cv-cta-row">
+        <a class="btn btn-primary" href="./contact.html"><span class="btn__label">お問い<wbr>合わせ</span></a>
       </div>
+      <p class="top-foot">返信は2営業日以内です。しつこい営業連絡はいたしません。</p>
     </div>
-  </section>
+    <picture class="top-art">
+      <source type="image/webp" srcset="assets/illust/contact.webp 1036w, assets/illust/contact-2x.webp 2072w" sizes="(max-width: 768px) 100vw, 520px">
+      <img src="assets/illust/contact.jpg" srcset="assets/illust/contact.jpg 1036w, assets/illust/contact-2x.jpg 2072w" sizes="(max-width: 768px) 100vw, 520px" width="1036" height="800" alt="お茶を置いて話を聞くイラスト" loading="lazy" decoding="async">
+    </picture>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">

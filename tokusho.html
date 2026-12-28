@@ -31,10 +31,7 @@
       margin-bottom: 40px;
     }
     .pp-section h2 {
-      font: 700 17px/1.5 'Noto Sans JP', sans-serif;
-      color: var(--heading);
-      border-left: 4px solid var(--teal);
-      padding-left: 12px;
+      font-size: 22px; line-height: 1.5; color: var(--ink);
       margin-bottom: 12px;
     }
     .pp-section p,
@@ -140,6 +137,8 @@
       margin: 48px 0;
     }
     td a { display: inline-block; padding: 4px 0; } /* 表内の単独リンクも高さ24px以上 */
+    .pp-table td a { color: var(--teal-text); }
+    .pp-table td ul { padding-left: 1.2em; }
   </style>
 </head>
 <body>
@@ -174,8 +173,7 @@
 </header>
 
 <main>
-  <section class="sub-hero hero-diagonal">
-    <img class="corner-diagonal" src="./assets/corner-diagonal.svg" alt="" width="400" height="260" aria-hidden="true">
+  <section class="sub-hero">
     <div class="sub-hero__inner">
       <nav class="breadcrumb" aria-label="パンくずリスト">
         <a href="./index.html">トップ</a><span class="breadcrumb-sep">›</span>
@@ -186,7 +184,6 @@
       <p class="sub-hero__lead">最終更新日：2026年9月3日</p>
       <span class="rule-accent" aria-hidden="true"></span>
     </div>
-    <img class="skyline-illust" src="./assets/skyline.svg" alt="" width="1440" height="140" aria-hidden="true">
   </section>
 
   <div class="pp-wrap">
