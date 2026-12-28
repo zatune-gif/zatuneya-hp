@@ -67,10 +67,8 @@
   --orange-text: var(--line); /* 白 5.32:1 */
   --teal-strong: var(--line); /* ティール地の白文字 6.3:1 */
   --teal-deep:   var(--ink); /* 濃色面・hover */
-  --orange-strong: var(--line); /* 24px以上の大きい文字専用（白地 3.89:1） */
   --on-orange:   #332211; /* オレンジ地の文字 6.90:1 */
   --teal-deep-rgb: 23,63,70; /* --teal-deep の RGB。写真帯のveilの透過に使う */
-  --teal-on-dark: #7BBFC4; /* フッター（濃色面）上のティール文字 */
   /* 角丸 */
   --r-card:      24px;
   --r-sm:        8px;
@@ -723,9 +721,7 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 
-.btn--primary:hover {
-  transform: translateY(-2px);
-}
+.btn}
 
 /* ============================================================
    デザイン品質向上パッチ
@@ -999,7 +995,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 
 /* ── 6. 細い横罫線（見出し前の短いアクセント線） ── */
 .rule-accent { display: block; width: 56px; height: 3px; border-radius: var(--r-sm); background: var(--teal); margin: 0 0 20px; }
-.rule-accent--center { margin-left: auto; margin-right: auto; }
 
 /* ── 7. 下層ページ共通ヒーロー（左揃えの型）
    対象：service-management / service-order / service-banso / works / faq / profile / contact / privacy / tokusho
