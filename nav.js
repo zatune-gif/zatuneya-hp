@@ -53,21 +53,6 @@
     }
   });
 
-  /* ── スティッキーCTAバナーを閉じる ── */
-  var closeBtn = document.getElementById('sticky-cta-close');
-  var banner   = document.getElementById('sticky-cta');
-
-  if (closeBtn && banner) {
-    /* セッション内で閉じた場合は再表示しない */
-    if (sessionStorage.getItem('sticky-cta-closed') === '1') {
-      banner.classList.add('is-closed');
-    }
-    closeBtn.addEventListener('click', function () {
-      banner.classList.add('is-closed');
-      sessionStorage.setItem('sticky-cta-closed', '1');
-    });
-  }
-
   /* ── アクティブなナビリンクのハイライト ── */
   var here = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.site-nav__link[href]').forEach(function (a) {
@@ -112,4 +97,22 @@
     });
   }, { threshold: 0.1 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+/* ── スマホ固定バー：お問い合わせの区画が画面に入っている間は隠す ── */
+(function () {
+  'use strict';
+  var bar = document.querySelector('.mobile-cta-bar');
+  /* トップは #contact、下層ページは .cv-section がお問い合わせの区画 */
+  var targets = document.querySelectorAll('#contact, .cv-section');
+  if (!bar || !targets.length || !window.IntersectionObserver) return;
+  var visible = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) visible.add(e.target);
+      else visible.delete(e.target);
+    });
+    bar.classList.toggle('is-hidden', visible.size > 0);
+  });
+  targets.forEach(function (el) { io.observe(el); });
 })();

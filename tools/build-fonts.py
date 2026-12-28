@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Web フォント（Noto Sans JP・Roboto）をサブセット化して assets/fonts/ に書き出す。
+"""Web フォント（Noto Sans JP・Roboto・Zen Maru Gothic Bold）をサブセット化して assets/fonts/ に書き出す。
 
 使い方:
   pip install fonttools brotli
@@ -16,6 +16,7 @@
 - ウェイト: 可変フォント 1 ファイル（太さの軸 400〜900）。style.css の @font-face が font-weight: 400 900 で参照する。
             使うウェイトは 400 / 500 / 700 / 900 だけにする（600・800 は従来 700・900 に寄っていたが、可変フォントでは
             そのまま描画されて見た目が変わる）
+- Zen Maru Gothic は見出し・社名・ボタン用の固定 700（静的 TTF をサブセット化するだけ）
 - 常用漢字: 既定では入れない（Noto Sans JP が約 264KB → 約 680KB になる）。必要なら --jouyou
 """
 import argparse
@@ -51,6 +52,15 @@ SOURCES = {
         "pin": {"wdth": 100},
         "features": ["ccmp", "dnom", "frac", "liga", "lnum", "locl", "numr", "pnum", "tnum", "kern", "mark", "mkmk"],
         "hinting": True,
+    },
+    "ZenMaruGothic": {
+        "url": f"{GF_BASE}/zenmarugothic/ZenMaruGothic-Bold.ttf",
+        "file": "ZenMaruGothic-Bold.ttf",
+        "sha256": "fe24426b9c8b5523a0146a8235c8674eccf0493af354a53ec895c3596d9eb745",
+        "static": True,  # 可変フォントではないので太さの軸の切り出しはしない
+        "out": "ZenMaruGothic-Bold.woff2",
+        "features": ["ccmp", "locl", "vert", "vrt2", "kern", "palt", "halt", "vhal", "vpal", "mark", "mkmk"],
+        "hinting": False,
     },
 }
 UNIHAN_URL = "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip"
@@ -196,9 +206,10 @@ def build(args):
         sub.populate(unicodes=uni)
         sub.subset(font)
         # 太さの軸は 400〜900 だけ残す（100〜300 は使わない）
-        inst = instancer.instantiateVariableFont(font, {"wght": (400, 900), **src["pin"]}, inplace=False)
+        static = src.get("static")
+        inst = font if static else instancer.instantiateVariableFont(font, {"wght": (400, 900), **src["pin"]}, inplace=False)
         inst.flavor = "woff2"
-        dest = out / f"{name}-VF.woff2"
+        dest = out / src.get("out", f"{name}-VF.woff2")
         inst.save(dest)
         print(f"  {dest.name}: {dest.stat().st_size / 1024:.1f} KB ({len(use)} 字)")
 
@@ -206,7 +217,7 @@ def build(args):
     covered = {c for r in report.values() for c in r["chars"]}
     lost = sorted(c for c in site if c not in covered)
     if lost:
-        print("注意: 原本のどちらにも無い文字（端末の代替フォントで表示される）: " + "".join(lost))
+        print("注意: 原本のいずれにも無い文字（端末の代替フォントで表示される）: " + "".join(lost))
 
     # 文字一覧（欠字チェックが読む）
     lines = ["# tools/build-fonts.py が生成。手で編集しない。フォントごとに収録した文字を並べる。"]

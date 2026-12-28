@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://zatuneya.com/service-management.html">
 <meta property="og:image" content="https://zatuneya.com/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/ZenMaruGothic-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/NotoSansJP-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Roboto-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <style>
 *{box-sizing:border-box}
@@ -85,7 +85,7 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a href="./index.html" class="site-logo" aria-label="ざつね屋 トップページ"><span class="site-logo__pre">地域企業の小さな業務変革屋</span><span class="site-logo__name">ざつね屋</span></a>
+    <a href="./index.html" class="site-logo site-brand" aria-label="業務改善のざつね屋 トップページ"><span class="site-brand__pre">業務改善の</span><span class="site-brand__name">ざつね屋</span></a>
     <nav class="site-nav" id="site-nav" aria-label="グローバルナビゲーション">
       <ul class="site-nav__list">
         <li class="site-nav__item site-nav__item--dropdown">
@@ -98,6 +98,8 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
           </ul>
         </li>
         <li class="site-nav__item"><a href="./works.html" class="site-nav__link">開発実績</a></li>
+        <li class="site-nav__item"><a href="./voices.html" class="site-nav__link">お客様の声</a></li>
+        <li class="site-nav__item"><a href="./news.html" class="site-nav__link">お知らせ</a></li>
         <li class="site-nav__item"><a href="./profile.html" class="site-nav__link">代表について</a></li>
       </ul>
       <a href="./contact.html" class="site-nav__cta">お問い合わせ</a>
@@ -109,12 +111,6 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
     </button>
   </div>
 </header>
-
-<aside class="sticky-cta" id="sticky-cta" aria-label="AI診断のご案内">
-  <p class="sticky-cta__text"><span class="nw">AIが自社に使えるか、</span><span class="nw">まず無料で確かめてみませんか？</span></p>
-  <a href="https://ai-shindan-zatuneya.netlify.app/" class="sticky-cta__btn">AI診断してみる</a>
-  <button class="sticky-cta__close" id="sticky-cta-close" aria-label="バナーを閉じる">✕</button>
-</aside>
 
 <main>
 <section class="sub-hero sub-hero--photo hero-diagonal">
@@ -274,7 +270,7 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
-      <a href="./index.html" class="site-footer__logo">ざつね屋</a>
+      <a href="./index.html" class="site-footer__logo"><span>業務改善の</span><span class="site-footer__logo-name">ざつね屋</span></a>
       <p class="site-footer__tagline">地域企業の小さな業務変革を、広島県府中市から。</p>
     </div>
     <nav class="site-footer__sitemap" aria-label="サイトマップ">
@@ -295,6 +291,8 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
         <span class="site-footer__col-title">ざつね屋について</span>
         <ul>
           <li><a href="./works.html">開発実績</a></li>
+          <li><a href="./voices.html">お客様の声</a></li>
+          <li><a href="./news.html">お知らせ</a></li>
           <li><a href="./profile.html">代表について</a></li>
           <li><a href="./faq.html">よくある質問</a></li>
           <li><a href="./contact.html">相談・お見積もり</a></li>
@@ -312,5 +310,9 @@ p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
   </div>
 </footer>
 <script src="./nav.js" defer></script>
+<nav class="mobile-cta-bar" aria-label="お問い合わせ・AI診断へのショートカット">
+  <a href="./contact.html" class="btn btn-primary"><span class="btn__label">お問い<wbr>合わせ</span></a>
+  <a href="https://ai-shindan-zatuneya.netlify.app/" class="btn btn-teal"><span class="btn__label">AI診断<wbr>してみる</span></a>
+</nav>
 </body>
 </html>

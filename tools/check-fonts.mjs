@@ -42,6 +42,8 @@ for (const line of fs.readFileSync(path.join(root, 'assets/fonts/charset.txt'), 
   for (const c of line) sets[cur].add(c);
 }
 const covered = new Set([...(sets.NotoSansJP || []), ...(sets.Roboto || [])]);
+// 見出し・社名・ボタンの Zen Maru Gothic は、その書体を指定した要素の文字を個別に確認する
+const zen = sets.ZenMaruGothic || new Set();
 const accepted = sets.NoFont || new Set(); // どちらの原本にも無く、端末の代替フォントで表示すると分かっている文字
 
 // 改善候補ページ index-v2.html は Google Fonts の接続を残したまま（変更しない方針）。欠字だけ確認する
@@ -51,13 +53,16 @@ let failures = 0;
 const fallbackSeen = new Set();
 
 for (const name of browsers) {
-  const browser = await engines[name].launch();
+  // --channel=chrome：Playwright のブラウザが未導入の環境では、入っている Chrome を使う
+  const channel = name === 'chromium' ? arg('channel', undefined) : undefined;
+  const browser = await engines[name].launch({ channel });
   console.log(`\n== ${name} ==`);
   for (const file of pages) {
     const used = new Map(); // 文字 -> 例の場所
     const fontReqs = [];
     const bad = [];
     const faceLog = new Set();
+    const zenUsed = new Set();
     for (const width of [375, 1280]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();
@@ -75,12 +80,14 @@ for (const name of browsers) {
       });
       const r = await page.evaluate(() => {
         const out = [];
+        const zenOut = [];
         const skip = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
         const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (tw.nextNode()) {
           const n = tw.currentNode;
           if (skip.has(n.parentElement.tagName)) continue;
           out.push([n.textContent, n.parentElement.tagName.toLowerCase()]);
+          if (/^"?Zen Maru Gothic/.test(getComputedStyle(n.parentElement).fontFamily)) zenOut.push(n.textContent);
         }
         for (const el of document.body.querySelectorAll('*')) {
           for (const a of ['placeholder']) if (el.getAttribute(a)) out.push([el.getAttribute(a), `${el.tagName.toLowerCase()}[${a}]`]);
@@ -92,9 +99,11 @@ for (const name of browsers) {
         }
         out.push([document.title, 'title']);
         const faces = [...document.fonts].map((f) => `${f.family.replace(/"/g, '')} ${f.weight}:${f.status}`);
-        return { out, faces };
+        return { out, faces, zenOut };
       });
       for (const [text, where] of r.out) for (const c of text) if (!/\s/.test(c) && c.codePointAt(0) >= 0x20 && !used.has(c)) used.set(c, where);
+      for (const text of r.zenOut) for (const c of text) if (!/\s/.test(c)) zenUsed.add(c);
+      if (r.zenOut.length && !r.faces.some((f) => f.startsWith('Zen Maru Gothic') && f.endsWith(':loaded'))) bad.push(`${width}px Zen Maru Gothic が読み込まれていない: ${r.faces.join(', ')}`);
       const faulty = r.faces.filter((f) => f.endsWith(':error'));
       if (faulty.length) bad.push(`${width}px フォント読込エラー: ${faulty.join(', ')}`);
       if (!r.faces.some((f) => f.startsWith('Noto Sans JP') && f.endsWith(':loaded'))) bad.push(`${width}px Noto Sans JP が読み込まれていない: ${r.faces.join(', ')}`);
@@ -107,9 +116,11 @@ for (const name of browsers) {
     const origin = EXTERNAL_OK.has(file) ? [] : fontReqs.filter((x) => !x.u.startsWith(base));
     if (non200.length) bad.push(`フォントの応答が 200 ではない: ${non200.map((x) => `${x.s} ${x.u}`).join(', ')}`);
     if (origin.length) bad.push(`同一オリジン以外のフォント通信 ${origin.length} 件（例: ${origin[0].u}）`);
+    const zenMissing = [...zenUsed].filter((c) => !zen.has(c) && !accepted.has(c));
+    if (zenMissing.length) bad.push(`Zen Maru Gothic の欠字: ${zenMissing.join(' ')}`);
     const ok = !missing.length && !bad.length;
     if (!ok) failures++;
-    console.log(`${ok ? 'OK ' : 'NG '} ${file.padEnd(26)} 文字 ${String(used.size).padStart(4)} / 欠字 ${missing.length} / フォント通信 ${fontReqs.length} 件 ${[...faceLog].join(' | ')}`);
+    console.log(`${ok ? 'OK ' : 'NG '} ${file.padEnd(26)} 文字 ${String(used.size).padStart(4)} / 欠字 ${missing.length} / 見出し書体の文字 ${zenUsed.size}・欠字 ${zenMissing.length} / フォント通信 ${fontReqs.length} 件 ${[...faceLog].join(' | ')}`);
     for (const [c, w] of missing) console.log(`     欠字 ${JSON.stringify(c)} U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}  (${w})`);
     for (const b of bad) console.log(`     ${b}`);
   }

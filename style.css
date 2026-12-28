@@ -1,7 +1,7 @@
 /* ============================================================
-   Webフォント（自サイト配信）。Noto Sans JP・Roboto とも可変フォント1ファイル、太さは 400〜900。
-   サイトで使う文字だけに絞ってあり、tools/build-fonts.py で生成する（文言を変えたら再実行し、
-   node tools/check-fonts.mjs で欠字なしを確認する）。使うウェイトは 400 / 500 / 700 / 900。
+   Webフォント（自サイト配信）。本文は Noto Sans JP（可変 400〜900）、見出し・社名・ボタンは Zen Maru Gothic 700。
+   Roboto は下層ページの英字ラベル・金額で使う。サイトで使う文字だけに絞ってあり、tools/build-fonts.py で生成する
+   （文言を変えたら再実行し、node tools/check-fonts.mjs で欠字なしを確認する）。
    ============================================================ */
 @font-face {
   font-family: 'Noto Sans JP';
@@ -17,15 +17,34 @@
   font-display: swap;
   src: url(assets/fonts/Roboto-VF.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Zen Maru Gothic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/ZenMaruGothic-Bold.woff2) format('woff2');
+}
 
 /* ============================================================
    ざつね屋 事業HP — 定数（全ページ共通。ここだけを正本にする）
-   色：ブランド4色＋文字用の濃色派生。書体：Noto Sans JP ＋ Roboto
+   色：白・淡い地・濃いティール・線のティール・ブランド・文字・お問い合わせ専用のオレンジ（2026-12-28 オーナー決定）
+   書体：見出し Zen Maru Gothic、本文 Noto Sans JP
    角丸：カード系 / 小物の2種（ボタン・バッジは 999px、円形は 50%）
    影：浮いている要素だけ。動き：300ms・ease-out の1系統
    ============================================================ */
 :root {
-  /* 色：ブランド */
+  /* 色：基本（2026-12-28） */
+  --white:       #FFFFFF;
+  --pale:        #F6F9F8;  /* 淡い地 */
+  --tint:        #DCEBEC;  /* 補助の地 */
+  --tint-hover:  #CFE3E5;
+  --contact-bg:  #D6EBED;  /* お問い合わせの区画（絵の地に合わせる） */
+  --ink:         #173F46;  /* 濃いティール：見出し・フッター・開発実績の地 */
+  --line:        #286870;  /* 線・小見出し */
+  --orange-shadow: #C96F06; /* お問い合わせボタンの下の厚み */
+  --font-head: 'Zen Maru Gothic', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', system-ui, sans-serif;
+  /* 色：ブランド（--teal は白地の文字には使わない） */
   --teal:        #5BBDC8;
   --teal-dk:     #46A6B1; /* 装飾・枠線用（文字には使わない） */
   --teal-soft:   #EAF6F8;
@@ -39,18 +58,18 @@
   --warm-bg:     #FFF9F0;
   --warm-line:   #F6E4C8;
   --bluegray:    #839CAA; /* 装飾・枠線用（文字には使わない） */
-  --bg:          #EFF4F5;
-  --heading:     #3C3C3C;
-  --text:        #575757;
+  --bg:          var(--pale);
+  --heading:     var(--ink);
+  --text:        #2F3A3B;
   /* 色：文字用の濃色派生（WCAG AA） */
-  --teal-text:   #31747C; /* 白 5.36:1 */
+  --teal-text:   var(--line); /* 白 6.3:1 */
   --sub-text:    #556E7C; /* 白 5.37:1 */
   --orange-text: #9C5C0C; /* 白 5.32:1 */
-  --teal-strong: #337F88; /* ティール地の白文字 4.63:1 */
-  --teal-deep:   #24565C; /* 濃色面（フッターのリング・写真帯のveil・hover） */
+  --teal-strong: var(--line); /* ティール地の白文字 6.3:1 */
+  --teal-deep:   var(--ink); /* 濃色面・hover */
   --orange-strong: #C26B06; /* 24px以上の大きい文字専用（白地 3.89:1） */
   --on-orange:   #332211; /* オレンジ地の文字 6.90:1 */
-  --teal-deep-rgb: 36,86,92; /* --teal-deep の RGB。写真帯のveilの透過に使う */
+  --teal-deep-rgb: 23,63,70; /* --teal-deep の RGB。写真帯のveilの透過に使う */
   --teal-on-dark: #7BBFC4; /* フッター（濃色面）上のティール文字 */
   /* 角丸 */
   --r-card:      24px;
@@ -70,60 +89,22 @@
 html { scroll-behavior: smooth; }
 /* 本文の基準（全ページ共通・2026-10-10 ユーザー決定：16px に統一）。各ページの <style> には body の文字設定を書かない */
 body {
-  font-family: 'Roboto', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', system-ui, sans-serif;
-  background: #fff; color: var(--text); font-size: 16px; line-height: 1.9; letter-spacing: .02em;
+  font-family: var(--font-body);
+  background: var(--white); color: var(--text); font-size: 16px; line-height: 1.7; letter-spacing: .02em;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
 
-/* ── ヒーロー（3a 合成: ドットグリッド＋多層ブロブ＋写真コンポジション） ── */
-.hero {
-  position: relative; background: var(--bg);
-  padding: 64px 24px 0; overflow: hidden; text-align: center;
-}
-
-/* 2カラムグリッド（テキスト＋ビジュアル） */
-.hero-grid {
-  position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px; align-items: center; max-width: 1000px; margin: 0 auto 48px;
-  text-align: left;
-}
-.hero-grid .hero-lead { max-width: 460px; margin-left: 0; }
-.hero-grid .hero-cta { justify-content: flex-start; }
-.hero-grid .hero-copy h1 { font-size: 33px; line-height: 1.5; letter-spacing: 0.01em; }
 .nw { white-space: nowrap; }
-@media (max-width: 860px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; }
-  .hero-grid .hero-lead { margin: 24px auto 0; }
-  .hero-grid .hero-cta { justify-content: center; }
-  .hero-grid .hero-copy h1 { font-size: 24px; }
-}
 
-/* 写真コンポジション */
-.hero-visual { position: relative; height: 430px; }
-@media (max-width: 860px) { .hero-visual { height: 360px; max-width: 480px; margin: 0 auto; width: 100%; } }
-.hero h1 {
-  font-weight: 900; color: var(--heading);
-  font-size: 42px; line-height: 1.42; margin: 24px 0 0;
-}
-@media (max-width: 640px) { .hero h1 { font-size: 26px; } }
-.hero h1 em {
-  position: relative; font-style: normal; color: var(--teal-text); white-space: nowrap; z-index: 0;
-}
-.hero h1 em::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px;
-  background: rgba(91,189,200,0.24); border-radius: var(--r-sm); z-index: -1;
-}
-.hero-lead { font-size: 16px; color: var(--text); max-width: 640px; margin: 24px auto 0; line-height: 2.05; }
-@media (max-width: 640px) { .hero-lead { font-size: 14px; } }
+/* 下層ページのファーストビューのボタン列 */
 .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px; }
-.hero-note { font-size: 14px; color: var(--sub-text); margin: 16px 0 48px; }
 
 /* ── ボタン ── */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.9; letter-spacing: .02em;
+  font-family: var(--font-head); font-size: 16px; font-weight: 700; line-height: 1.6; letter-spacing: .02em;
   text-decoration: none; text-align: center; cursor: pointer;
   padding: 16px 32px; border-radius: 999px; border: 1.5px solid transparent;
   white-space: normal; text-wrap: balance; /* 長い文言は幅に応じて折り返す（はみ出し防止。ページ側で nowrap にしない） */
@@ -135,14 +116,6 @@ body {
 .btn-fill:hover { background: var(--orange-dk); }
 .btn-white { background: #fff; color: var(--teal-text); border:       1px solid var(--card-line); }
 .btn-white:hover { background: #f4fafb; }
-.btn-teal { background: var(--teal-strong); color: #fff; } /* 白文字 4.63:1 */
-.btn-teal:hover { background: var(--teal-deep); } /* 白文字 8.2:1 */
-/* スマホ幅では文言が長いボタン（「まず30分、話を聞かせてください」等）がボタンの外へはみ出していた。
-   各ページの<style>にある .btn{white-space:nowrap} より優先させるため !important で折り返しを許可する */
-@media (max-width: 680px) {
-  .btn { white-space: normal !important; text-wrap: balance; text-align: center; padding-left: 24px !important; padding-right: 24px !important; }
-}
-
 /* ── 帯レイアウト・見出し ──
    .band 単体はどのページでも使用されていない死にクラス（band-white/tint/tight も未使用）。
    index.html / index-v2.html が独自に定義する「写真帯」コンポーネント .band（photo band, bcontent付き）
@@ -259,6 +232,10 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   margin: 0 auto;
   padding: 0 32px;
   height: 72px;
+}
+
+@media (max-width: 768px) {
+  .site-header__inner { padding: 0 18px; }
 }
 
 .site-logo {
@@ -391,26 +368,26 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   color: var(--teal-text);
 }
 
+/* 社名：全部同じ大きさ・太さ。「業務改善の」は文字色、「ざつね屋」は線のティール */
+.site-brand { gap: 0; font-family: var(--font-head); font-size: 22px; }
+.site-brand__pre { color: var(--text); }
+.site-brand__name { color: var(--line); }
+
+/* ヘッダーのお問い合わせ：アイコンなしの小さな丸いボタン（お問い合わせ＝オレンジ） */
 .site-nav__cta {
-  background: var(--teal-strong); /* 白文字 4.63:1 */
-  color: #fff;
-  padding: 12px 24px;
+  font-family: var(--font-head);
+  background: var(--orange);
+  color: var(--on-orange);
+  padding: 8px 20px;
   border-radius: 999px;
-  font-weight: 700;
   text-decoration: none;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
-  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  box-shadow: 0 4px 0 var(--orange-shadow);
   white-space: nowrap;
   flex-shrink: 0;
 }
-
-.site-nav__cta:hover {
-  background: var(--teal-deep); /* 白文字 8.2:1 */
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(91,189,200,0.40);
-  transform: translateY(-1px);
-}
+.site-nav__cta:hover { background: var(--orange-dk); }
 
 /* ── B. モバイル ハンバーガーメニュー ── */
 .site-nav__hamburger {
@@ -451,7 +428,8 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   transform: translateY(-12px) rotate(-45deg);
 }
 
-@media (max-width: 768px) {
+/* メニュー項目が増え 1023px 以下では1行に入らないため、ここからハンバーガーにする */
+@media (max-width: 1023px) {
   .site-nav__hamburger {
     display: flex;
     /* .site-nav には margin-left: auto が付いているが、このブレークポイントでは
@@ -539,241 +517,78 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 
   .site-nav__cta {
     margin-top: 12px;
+    margin-bottom: 4px;
     margin-left: 0;
     display: block;
     text-align: center;
+    align-self: stretch;
+    padding: 12px 20px;
   }
 }
 
 @media (max-width: 480px) {
-  /* 狭幅ではロゴのサブテキスト（キャッチコピー）がハンバーガーボタンの
+  /* .site-logo__pre は index-v2.html・service-banso.html の旧ロゴ用（この2ページは触らないため残す）。
+     狭幅ではロゴのサブテキスト（キャッチコピー）がハンバーガーボタンの
      表示幅を圧迫し、margin-left: auto が実質0になって隣接して見える
      バグを修正（2026-10-02 発見）。ブランド名「ざつね屋」本体は残し、
      サブテキストのみ非表示にする。 */
   .site-logo__pre {
     display: none;
   }
+  .site-brand { font-size: 20px; }
 }
 
 /* ===== Footer ===== */
 .site-footer {
-  background: #1a3a3e;
-  color: #c8dde0;
+  background: var(--ink);
+  color: var(--white);
   padding: 64px 0 0;
   margin-top: 80px;
 }
 .site-footer__inner {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px 48px;
+  padding: 0 32px 48px;
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 280px 1fr;
   gap: 48px;
 }
-.site-footer__brand {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.site-footer__logo {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-}
-.site-footer__tagline {
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: #9bbdc1;
-  margin: 0;
-}
-.site-footer__sitemap {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-.site-footer__col-title {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal-on-dark);
-  margin-bottom: 12px;
-}
-.site-footer__col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.site-footer__col ul li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  font-size: 0.875rem;
-  color: #b0cdd1;
-  text-decoration: none;
-  transition: color var(--dur) var(--ease);
-}
-.site-footer__col ul li a:hover {
-  color: #fff;
-}
+.site-footer__brand { display: flex; flex-direction: column; gap: 12px; }
+.site-footer__logo { font-family: var(--font-head); font-size: 22px; color: var(--white); text-decoration: none; }
+.site-footer__logo-name { color: var(--teal); }
+.site-footer__tagline { font-size: 0.875rem; line-height: 1.7; color: var(--tint); margin: 0; }
+.site-footer__sitemap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.site-footer__col-title { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 12px; }
+.site-footer__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.site-footer__col ul li a { display: inline-flex; align-items: center; min-height: 24px; font-size: 0.875rem; color: var(--white); text-decoration: none; }
+.site-footer__col ul li a:hover, .site-footer__legal a:hover { text-decoration: underline; }
 .site-footer__bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
-  max-width: 1100px;
+  border-top: 1px solid var(--line);
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 24px;
+  padding: 20px 32px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
-.site-footer__legal {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.site-footer__legal a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  font-size: 0.75rem;
-  color: var(--teal-on-dark);
-  text-decoration: none;
-}
-.site-footer__legal a:hover {
-  color: #fff;
-}
-.site-footer__copy {
-  font-size: 0.75rem;
-  color: var(--teal-on-dark);
-  margin: 0;
-}
+.site-footer__legal { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.site-footer__legal a { display: inline-flex; align-items: center; min-height: 24px; font-size: 0.75rem; color: var(--tint); text-decoration: none; }
+.site-footer__copy { font-size: 0.75rem; color: var(--tint); margin: 0; }
 
 @media (max-width: 768px) {
-  .site-footer__inner {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .site-footer__sitemap {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-  .site-footer__bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .site-footer__inner { grid-template-columns: 1fr; gap: 32px; padding: 0 18px 32px; }
+  .site-footer__sitemap { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
 }
 @media (max-width: 480px) {
-  .site-footer__sitemap {
-    grid-template-columns: 1fr;
-  }
+  .site-footer__sitemap { grid-template-columns: 1fr; }
 }
 
-/* ── D. 追従スティッキーCTAバナー（V3 v2/v3-top-page.css の構成を既存トークンで再現：
-       濃いティール面＋ピル型オレンジボタン＋円形枠線の閉じるボタン） ── */
-.sticky-cta {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  min-height: 80px;
-  padding: 12px 80px 12px 24px;
-  background: var(--teal-deep);
-  border-top: 1px solid rgba(255, 255, 255, .12);
-  box-shadow: 0 -12px 32px rgba(var(--teal-deep-rgb),.22);
-}
-.sticky-cta.is-closed { display: none; } /* nav.js が閉じるボタン押下時に付与 */
-
-.sticky-cta__text {
-  margin: 0;
-  color: #fff;
-  font: 700 14px/1.6 'Noto Sans JP', sans-serif;
-  letter-spacing: .02em;
-}
-
-.sticky-cta__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 32px;
-  border-radius: 999px;
-  /* AI診断ボタン。サイト共通の色の役割（オレンジ＝お問い合わせ）に合わせ、濃いティール地の上では白地＋ティール文字にする */
-  background: #fff;
-  color: var(--teal-text); /* 白地のティール文字 5.36:1 */
-  font: 900 14px/1.5 'Noto Sans JP', sans-serif;
-  letter-spacing: .02em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.sticky-cta__btn:hover {
-  background: var(--teal-soft);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, .18);
-}
-.sticky-cta__btn:focus-visible,
-.sticky-cta__close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-.sticky-cta__close {
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  transform: translateY(-50%);
-  border: 1px solid rgba(255, 255, 255, .48);
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  font: 400 15px/1 'Noto Sans JP', sans-serif;
-  cursor: pointer;
-  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-.sticky-cta__close:hover {
-  background: rgba(255, 255, 255, .12);
-  border-color: #fff;
-}
-
-/* バナーがページ末尾（フッター）を隠さないよう、表示中だけ下余白を確保 */
-@media (min-width: 769px) {
-  body:has(.sticky-cta:not(.is-closed)) { padding-bottom: 80px; }
-}
-@media (max-width: 768px) {
-  /* スマホ固定CTAバー（.mobile-cta-bar）があるページでは同じ導線が二重になるため隠す */
-  body:has(.mobile-cta-bar) .sticky-cta { display: none; }
-  /* ハンバーガーメニュー展開中は、スティッキーCTAバナー（z-index:200）が
-     ドロップダウン（.site-nav、z-index:auto／.site-header のスタッキングコンテキスト内）より
-     常に手前に描画され、メニューの下部やページ本文と重なって見えるバグを修正。
-     展開中はバナー自体を一時的に隠す（2026-10-02） */
-  body:has(.site-nav.is-open) .sticky-cta { display: none; }
-  .sticky-cta {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 8px 12px;
-    min-height: 0;
-    padding: 12px 64px 16px 16px;
-  }
-  .sticky-cta__text { width: 100%; font-size: 14px; text-wrap: balance; }
-  .sticky-cta__btn { min-height: 40px; padding: 8px 20px; font-size: 14px; }
-  .sticky-cta__close { right: 12px; }
-  body:not(:has(.mobile-cta-bar)):has(.sticky-cta:not(.is-closed)) { padding-bottom: calc(96px + 32px); } /* 14px文字で2行に折り返す固定バーの高さ分 */
-}
+/* 追従バナー（.sticky-cta）は 2026-12-28 に廃止。index-v2.html・service-banso.html は HTML を
+   触らない方針でマークアップが残るため、表示だけ止める（この2ページが崩れないための最小限の指定） */
+.sticky-cta { display: none; }
 
 /* ── パンくず（全ページ共通。リンクは高さ24px以上、区切りは文字色と同じ --sub-text で 5:1 以上） ── */
 .breadcrumb {
@@ -935,10 +750,45 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 
 /* ── 1. ボタン階層整理（新規追加クラス：既存を壊さない） ── */
 
-/* 主CTA（お問い合わせ＝オレンジ。全ページ共通の正本） */
-.btn-primary { background: var(--orange); color: var(--on-orange); } /* オレンジ上の濃色文字 6.90:1 */
-.btn-primary:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: var(--sh-orange-h); }
-.btn-primary:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(248, 152, 29, .4); }
+/* お問い合わせ（オレンジ・主）と AI診断（淡いティール・副）。全ページ共通の形（2026-12-28 オーナー決定）。
+   左のアイコンと右の矢印の丸はここで描くので、HTML 側に svg は要らない（残っている svg は隠す）。
+   data URI の中は CSS 変数を参照できないため、色は各変数と同じ値を直接書いている */
+.btn-primary, .btn-teal {
+  justify-content: flex-start; gap: 12px; text-align: left; border: 0;
+  min-width: min(100%, 272px); letter-spacing: .04em;
+}
+.btn-primary { min-height: 60px; padding: 4px 8px 4px 24px; font-size: 18px; background: var(--orange); color: var(--on-orange); box-shadow: 0 4px 0 var(--orange-shadow); margin-bottom: 4px; }
+.btn-teal { min-height: 52px; padding: 4px 12px 4px 24px; font-size: 16px; background: var(--tint); color: var(--line); }
+.btn-primary > svg, .btn-teal > svg { display: none; }
+.btn-primary .btn__label, .btn-teal .btn__label { flex: 1; text-align: left; }
+.btn-primary::before, .btn-teal::before {
+  content: ''; flex: none; width: 24px; height: 24px; background: currentColor;
+  -webkit-mask: var(--btn-icon) center / contain no-repeat; mask: var(--btn-icon) center / contain no-repeat;
+}
+.btn-primary { --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M4 7.5l8 6 8-6'/%3E%3C/svg%3E"); }
+.btn-teal { --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2.5'/%3E%3Cpath d='M9.5 3h5v3h-5zM8.5 13.5l2.5 2.5 4.5-5'/%3E%3C/svg%3E"); }
+.btn-primary::after, .btn-teal::after {
+  content: ''; flex: none; margin-left: auto; border-radius: 50%;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23332211' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+  width: 44px; height: 44px;
+}
+.btn-teal::after {
+  width: 32px; height: 32px;
+  background: var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+.btn-primary:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 4px 0 var(--orange-shadow); }
+.btn-primary:active { transform: translateY(4px); box-shadow: none; }
+.btn-teal:hover { background: var(--tint-hover); }
+.btn-teal:active { transform: translateY(0); }
+
+/* 320px 前後：カード内の幅が 200px ほどになるので、丸と余白を詰めて1行に収める */
+@media (max-width: 360px) {
+  .btn-primary, .btn-teal { gap: 6px; padding-left: 12px; padding-right: 6px; letter-spacing: 0; }
+  .btn-primary { font-size: 16px; }
+  .btn-teal { font-size: 15px; }
+  .btn-primary::before, .btn-teal::before { width: 20px; height: 20px; }
+  .btn-primary::after, .btn-teal::after { width: 28px; height: 28px; }
+}
 
 /* 副CTA（枠線スタイル） */
 .btn-outline { background: transparent; color: var(--teal-text); border-color: var(--teal); }
@@ -987,9 +837,7 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 }
 
 /* ── 4. スマホ専用固定CTAバー ── */
-.mobile-cta-bar {
-  display: none;
-}
+.mobile-cta-bar { display: none; }
 
 @media (max-width: 768px) {
   .mobile-cta-bar {
@@ -999,40 +847,37 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
     left: 0;
     right: 0;
     z-index: 200;
-    background: #fff;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    padding: 12px 16px;
+    background: var(--white);
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
     gap: 8px;
     justify-content: center;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -4px 16px rgba(var(--teal-deep-rgb), .10);
   }
-  .mobile-cta-bar a {
-    flex: 1;
-    max-width: 200px;
-    /* 片方が2行に折り返しても、もう片方の文字を上下中央に揃える */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px 8px;
-    border-radius: var(--r-sm);
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
+  /* お問い合わせの区画が見えている間・メニューを開いている間は隠す（visibility で Tab も届かない） */
+  .mobile-cta-bar.is-hidden, body:has(.site-nav.is-open) .mobile-cta-bar { visibility: hidden; }
+  .mobile-cta-bar .btn {
+    flex: 1 1 0; min-width: 0; max-width: 240px; min-height: 52px; height: 52px; margin: 0;
+    justify-content: center; gap: 6px; padding: 0 4px; font-size: 16px; letter-spacing: 0; line-height: 1.3;
   }
-  /* サイト共通の色の役割：お問い合わせ＝オレンジ（主）、AI診断＝ティール（副） */
-  .mobile-cta-bar .mobile-cta-primary {
-    background: var(--orange);
-    color: var(--on-orange); /* オレンジ上の濃色文字 6.90:1 */
+  .mobile-cta-bar .btn__label { flex: 0 1 auto; }
+  .mobile-cta-bar .btn::before { width: 18px; height: 18px; }
+  .mobile-cta-bar .btn::after { display: none; }
+  /* index-v2.html の旧バー（.btn を使わないリンク） */
+  .mobile-cta-bar a:not(.btn) {
+    flex: 1; max-width: 200px; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 12px 8px; border-radius: var(--r-sm); font-weight: 700; font-size: 0.9rem; text-decoration: none;
   }
-  .mobile-cta-bar .mobile-cta-sub {
-    background: var(--teal-strong);
-    color: #fff; /* 4.63:1 */
-  }
-  /* スマホ下部バーがコンテンツと重ならないよう余白 */
-  body {
-    padding-bottom: 80px;
-  }
+  .mobile-cta-bar .mobile-cta-primary { background: var(--orange); color: var(--on-orange); }
+  .mobile-cta-bar .mobile-cta-sub { background: var(--teal-strong); color: var(--white); }
+  /* バーで本文の末尾とフッターが隠れないよう余白を付ける */
+  body:has(.mobile-cta-bar) .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  /* ファーストビューのボタンは固定バーと重複するので出さない */
+  .sub-hero .hero-cta .btn-primary, .sub-hero .hero-cta .btn-teal { display: none; }
+}
+@media (max-width: 340px) {
+  .mobile-cta-bar { padding-left: 8px; padding-right: 8px; }
+  .mobile-cta-bar .btn { font-size: 15px; gap: 4px; }
+  .mobile-cta-bar .btn::before { width: 16px; height: 16px; }
 }
 
 /* ============================================================
@@ -1151,7 +996,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   box-shadow: 0 0 0 4px #fff;
 }
 .step-badge-solid--sm { --step-size: 28px; box-shadow: 0 0 0 3px #fff; }
-.step-badge-solid--lg { --step-size: 68px; }
 
 /* 縦方向の工程フロー（番号バッジ＋点線コネクタ） */
 .step-flow-vertical { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -1176,13 +1020,9 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 .headline-accent { color: var(--teal-strong); }
 .headline-accent--orange { color: var(--orange-strong); }
 
-/* ── 6. 細い横罫線（見出し前の短いアクセント線／見出し下の2トーン罫線） ── */
+/* ── 6. 細い横罫線（見出し前の短いアクセント線） ── */
 .rule-accent { display: block; width: 56px; height: 3px; border-radius: var(--r-sm); background: var(--teal); margin: 0 0 20px; }
 .rule-accent--center { margin-left: auto; margin-right: auto; }
-.rule-split {
-  display: block; width: min(240px, 70%); height: 3px; border-radius: var(--r-sm); margin: 12px 0 0;
-  background: linear-gradient(90deg, var(--teal) 0 42%, var(--card-line) 42% 100%);
-}
 
 /* ── 7. 下層ページ共通ヒーロー（左揃えの型）
    対象：service-management / service-order / service-banso / works / faq / profile / contact / privacy / tokusho
@@ -1280,7 +1120,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 .mk-frame  { fill: #fff; stroke: var(--card-line); stroke-width: 1.5; }
 .mk-stroke { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .mk-stroke--orange { stroke: var(--orange); }
-.mk-stroke--line { stroke: var(--card-line); stroke-width: 2; }
 .mk-stroke--brush { stroke: var(--heading); stroke-width: 7; }
 .mk-stroke--dash { stroke-width: 2; stroke-dasharray: 5 5; }
 .mk-frame--orange { stroke: var(--orange); stroke-width: 2; }
@@ -1587,11 +1426,11 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
    共通部品の文字設定・フォーカスリング・文字の折り返しを、ここ1か所に集約する
    ============================================================ */
 /* 共通部品の文字設定：body と同じ基準（16px）を明示する */
-.site-header, .site-footer, .sticky-cta, .mobile-cta-bar, .breadcrumb, .sub-hero, .cv-section {
-  font-family: 'Roboto', 'Noto Sans JP', system-ui, sans-serif; font-size: 16px; line-height: 1.9; letter-spacing: .02em;
+.site-header, .site-footer, .mobile-cta-bar, .breadcrumb, .sub-hero, .cv-section {
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7; letter-spacing: .02em;
 }
 @media (max-width: 400px) {
-  .btn { padding: 16px 24px; font-size: 15px; }
+  .btn:not(.btn-primary):not(.btn-teal) { padding: 16px 24px; font-size: 15px; }
 }
 /* フォーカスリング：キーボード操作で必ず見えるようにする（ページ側に定義が無いページでもブラウザ標準のリングに頼らない） */
 :focus-visible { outline: 3px solid var(--teal-text); outline-offset: 3px; }
@@ -1608,13 +1447,10 @@ li, .btn, .eyebrow, .breadcrumb, .need-card__text, .deliv-card__title, .deliv-ca
 /* CVセクションの幅（works・faq のように .container の標準幅が違うページでもCVカードを同じ幅にそろえる） */
 .cv-section .container { max-width: 1120px; padding: 0 32px; text-align: left; }
 @media (max-width: 680px) { .cv-section .container { padding: 0 20px; } }
-/* 追従バナーの文言：「まず無料で確かめてみませんか？」を途中で折らない（極端に狭い画面だけ折り返しを許可してはみ出しを防ぐ） */
-@media (max-width: 340px) { .sticky-cta__text .nw { white-space: normal; } }
-
 /* 日本語の見出し・ボタン・キャッチ文は文節の途中で改行しない。
    改行位置は HTML 側の <wbr>（BudouX で文節ごとに挿入）。word-break:keep-all で単語内の改行を止め、
    overflow-wrap は文節が1行に収まらないときの保険（anywhere だと flex/grid 内の最小幅が1文字分に縮んで余計に折れるため break-word を使う）。iOS Safari でも効く。本文の段落には適用しない */
-h1, h2, h3, h4, .sub-hero__title, .btn, .sticky-cta__btn, .mobile-cta-bar a, .catch-bubble, .case-card__head .catch-bubble, .svc-catch, .work-feature__catch,
+h1, h2, h3, h4, .sub-hero__title, .btn, .mobile-cta-bar a, .catch-bubble, .case-card__head .catch-bubble, .svc-catch, .work-feature__catch,
 .own-card__title, .deliv-card__title, .need-card__text, .num-grid__text, .step-flow-vertical__text, .work-solved__label, .faq-question__text {
   word-break: keep-all; overflow-wrap: break-word; line-break: strict;
 }
@@ -1625,3 +1461,10 @@ h1, h2, h3, h4, .sub-hero__title, .btn, .sticky-cta__btn, .mobile-cta-bar a, .ca
 }
 .nwe { white-space: nowrap; } /* 文末の「。」「、」を直前の2文字から離さない（句読点だけの行を作らない） */
 .btn__label { text-align: center; } /* flex の .btn 内でも <wbr> を効かせるため、ボタン文言を1つの span にまとめる */
+
+/* 見出し・社名・ボタンは Zen Maru Gothic 700。各ページの <style> にある 600〜900・Noto の指定より優先し、
+   太さが 700 しかない書体で擬似太字にならないようにする */
+h1, h2, h3, h4, .btn, .site-logo, .site-footer__logo, .site-nav__cta, .sub-hero__title {
+  font-family: var(--font-head) !important; font-weight: 700 !important; font-synthesis-weight: none;
+}
+h1 b, h2 b, h3 b, h1 strong, h2 strong, h3 strong { font-weight: inherit; }
