@@ -1015,7 +1015,7 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 @media (max-width: 960px) {
   .sub-hero--art .sub-hero__frame { padding-bottom: 16px; }
   .sub-hero__art { position: static; transform: none; width: min(100% - 36px, 560px); margin: 32px auto 0; }
-  .sub-hero__art--laptop { width: min(100% - 36px, 420px); }
+  .sub-hero__art--laptop { width: clamp(220px, 60vw, 360px); }
 }
 .sub-hero__inner {
   position: relative; z-index: 1; max-width: 1120px; margin: 0 auto;

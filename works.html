@@ -76,7 +76,7 @@
   .works-head p{font-size:16px}
   .work-case{padding:48px 0}
   .work-case .works-wrap,.work-case--reverse .works-wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px}
-  .work-case .works-img img{max-width:514px;object-position:left bottom}
+  .work-case .works-img img{max-width:360px;object-position:left bottom}
   .work-case--reverse .works-img{order:0}
   .work-case h2{font-size:clamp(24px,calc((100vw - 36px) / 12),32px)}
   .work-tech,.work-other{padding:64px 0}
@@ -84,7 +84,8 @@
 }
 @media (max-width:600px){
   .work-tech ul{grid-template-columns:minmax(0,1fr);gap:48px}
-  .work-tech .works-img img{max-width:300px}
+  .work-case .works-img img{max-width:240px}
+  .work-tech .works-img img{max-width:200px}
   .work-tech h3{font-size:20px}
 }
 </style>
@@ -130,8 +131,8 @@
   <section class="work-case">
     <div class="works-wrap">
       <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-1.webp 514w, assets/illust/laptop-1-2x.webp 1028w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
-          <img src="assets/illust/laptop-1.png" srcset="assets/illust/laptop-1.png 514w, assets/illust/laptop-1-2x.png 1028w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="514" height="347" alt="" loading="eager" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-1.webp 514w, assets/illust/laptop-1-2x.webp 1028w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px">
+          <img src="assets/illust/laptop-1.png" srcset="assets/illust/laptop-1.png 514w, assets/illust/laptop-1-2x.png 1028w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px" width="514" height="347" alt="" loading="eager" decoding="async">
         </picture>
       <div class="work-case__text">
         <p class="work-case__label">ご依頼を受けて開発</p>
@@ -147,8 +148,8 @@
   <section class="work-case work-case--reverse">
     <div class="works-wrap">
       <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-2.webp 540w, assets/illust/laptop-2-2x.webp 1080w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
-          <img src="assets/illust/laptop-2.png" srcset="assets/illust/laptop-2.png 540w, assets/illust/laptop-2-2x.png 1080w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="540" height="364" alt="" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-2.webp 540w, assets/illust/laptop-2-2x.webp 1080w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px">
+          <img src="assets/illust/laptop-2.png" srcset="assets/illust/laptop-2.png 540w, assets/illust/laptop-2-2x.png 1080w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px" width="540" height="364" alt="" loading="lazy" decoding="async">
         </picture>
       <div class="work-case__text">
         <p class="work-case__label">ご依頼を受けて開発</p>
@@ -164,8 +165,8 @@
   <section class="work-case">
     <div class="works-wrap">
       <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-3.webp 515w, assets/illust/laptop-3-2x.webp 1030w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px">
-          <img src="assets/illust/laptop-3.png" srcset="assets/illust/laptop-3.png 515w, assets/illust/laptop-3-2x.png 1030w" sizes="(max-width: 768px) min(100vw - 36px, 514px), 514px" width="515" height="348" alt="" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-3.webp 515w, assets/illust/laptop-3-2x.webp 1030w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px">
+          <img src="assets/illust/laptop-3.png" srcset="assets/illust/laptop-3.png 515w, assets/illust/laptop-3-2x.png 1030w" sizes="(max-width: 600px) 240px, (max-width: 768px) 360px, 514px" width="515" height="348" alt="" loading="lazy" decoding="async">
         </picture>
       <div class="work-case__text">
         <p class="work-case__label">自社で開発、使用中</p>
@@ -185,8 +186,8 @@
       <ul>
         <li>
           <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-4.webp 514w, assets/illust/laptop-4-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
-          <img src="assets/illust/laptop-4.png" srcset="assets/illust/laptop-4.png 514w, assets/illust/laptop-4-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="投稿案の比較と予約カレンダーの画面イメージ" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-4.webp 514w, assets/illust/laptop-4-2x.webp 1028w" sizes="(max-width: 600px) 200px, 360px">
+          <img src="assets/illust/laptop-4.png" srcset="assets/illust/laptop-4.png 514w, assets/illust/laptop-4-2x.png 1028w" sizes="(max-width: 600px) 200px, 360px" width="514" height="347" alt="投稿案の比較と予約カレンダーの画面イメージ" loading="lazy" decoding="async">
         </picture>
           <p class="work-case__label">試作・検証まで</p>
           <h3>SNS投稿の<wbr>自動化</h3>
@@ -197,8 +198,8 @@
         </li>
         <li>
           <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-5.webp 514w, assets/illust/laptop-5-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
-          <img src="assets/illust/laptop-5.png" srcset="assets/illust/laptop-5.png 514w, assets/illust/laptop-5-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="案件の進み具合を列で並べた画面イメージ" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-5.webp 514w, assets/illust/laptop-5-2x.webp 1028w" sizes="(max-width: 600px) 200px, 360px">
+          <img src="assets/illust/laptop-5.png" srcset="assets/illust/laptop-5.png 514w, assets/illust/laptop-5-2x.png 1028w" sizes="(max-width: 600px) 200px, 360px" width="514" height="347" alt="案件の進み具合を列で並べた画面イメージ" loading="lazy" decoding="async">
         </picture>
           <p class="work-case__label">試作・検証まで</p>
           <h3>進行管理・<wbr>承認の<wbr>画面</h3>
@@ -209,8 +210,8 @@
         </li>
         <li>
           <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-6.webp 514w, assets/illust/laptop-6-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
-          <img src="assets/illust/laptop-6.png" srcset="assets/illust/laptop-6.png 514w, assets/illust/laptop-6-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="月別の利用料と上限の画面イメージ" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-6.webp 514w, assets/illust/laptop-6-2x.webp 1028w" sizes="(max-width: 600px) 200px, 360px">
+          <img src="assets/illust/laptop-6.png" srcset="assets/illust/laptop-6.png 514w, assets/illust/laptop-6-2x.png 1028w" sizes="(max-width: 600px) 200px, 360px" width="514" height="347" alt="月別の利用料と上限の画面イメージ" loading="lazy" decoding="async">
         </picture>
           <p class="work-case__label">試作・検証まで</p>
           <h3>AI利用料の<wbr>管理</h3>
@@ -221,8 +222,8 @@
         </li>
         <li>
           <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-7.webp 514w, assets/illust/laptop-7-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
-          <img src="assets/illust/laptop-7.png" srcset="assets/illust/laptop-7.png 514w, assets/illust/laptop-7-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="点検項目と評価を並べた画面イメージ" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-7.webp 514w, assets/illust/laptop-7-2x.webp 1028w" sizes="(max-width: 600px) 200px, 360px">
+          <img src="assets/illust/laptop-7.png" srcset="assets/illust/laptop-7.png 514w, assets/illust/laptop-7-2x.png 1028w" sizes="(max-width: 600px) 200px, 360px" width="514" height="347" alt="点検項目と評価を並べた画面イメージ" loading="lazy" decoding="async">
         </picture>
           <p class="work-case__label">試作・検証まで</p>
           <h3>AI生成物の<wbr>自動点検</h3>
@@ -233,8 +234,8 @@
         </li>
         <li>
           <picture class="works-img">
-          <source type="image/webp" srcset="assets/illust/laptop-8.webp 514w, assets/illust/laptop-8-2x.webp 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px">
-          <img src="assets/illust/laptop-8.png" srcset="assets/illust/laptop-8.png 514w, assets/illust/laptop-8-2x.png 1028w" sizes="(max-width: 600px) min(100vw - 36px, 320px), 360px" width="514" height="347" alt="公開の工程とアクセス数の推移の画面イメージ" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-8.webp 514w, assets/illust/laptop-8-2x.webp 1028w" sizes="(max-width: 600px) 200px, 360px">
+          <img src="assets/illust/laptop-8.png" srcset="assets/illust/laptop-8.png 514w, assets/illust/laptop-8-2x.png 1028w" sizes="(max-width: 600px) 200px, 360px" width="514" height="347" alt="公開の工程とアクセス数の推移の画面イメージ" loading="lazy" decoding="async">
         </picture>
           <p class="work-case__label">試作・検証まで</p>
           <h3>サイト公開と<wbr>レポートの<wbr>自動化</h3>

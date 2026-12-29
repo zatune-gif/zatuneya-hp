@@ -95,8 +95,12 @@
 /* 8. お問い合わせの区画は style.css（下層ページと共通） */
 
 @media (max-width:900px){
-  .top-works ul{grid-template-columns:minmax(0,1fr);max-width:420px;gap:32px}
-  .top-work+.top-work{border-top:2px solid var(--teal);padding-top:32px}
+  .top-works ul{grid-template-columns:minmax(0,1fr);max-width:600px;gap:24px;margin-top:32px}
+  .top-work{display:grid;grid-template-columns:clamp(112px,34vw,200px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px}
+  .top-work picture{grid-row:1/3}
+  .top-work h3{margin-top:0}
+  .top-work p{margin-top:8px}
+  .top-work+.top-work{border-top:2px solid var(--teal);padding-top:24px}
   .top-work+.top-work::before{content:none}
 }
 
@@ -116,7 +120,7 @@
   .top-trouble ul{order:2}
   .top-trouble .top-art img{width:100%}
   .top-trouble h3{font-size:18px}
-  .top-work h3{font-size:22px}
+  .top-work h3{font-size:20px}
   .top-band{padding:32px 0}
   .top .top-band h2{font-size:24px}
   .top-services ul{grid-template-columns:minmax(0,1fr)}
@@ -231,24 +235,24 @@
     <ul>
       <li class="top-work">
         <picture>
-          <source type="image/webp" srcset="assets/illust/laptop-1.webp 514w, assets/illust/laptop-1-2x.webp 1028w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px">
-          <img src="assets/illust/laptop-1.png" srcset="assets/illust/laptop-1.png 514w, assets/illust/laptop-1-2x.png 1028w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px" width="514" height="347" alt="" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-1.webp 514w, assets/illust/laptop-1-2x.webp 1028w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px">
+          <img src="assets/illust/laptop-1.png" srcset="assets/illust/laptop-1.png 514w, assets/illust/laptop-1-2x.png 1028w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px" width="514" height="347" alt="" loading="lazy" decoding="async">
         </picture>
         <h3>見積・<wbr>請求<wbr>管理<wbr>システム</h3>
         <p>品番を選ぶと単価と加工費を計算し、見積書・請求書の下書きまで作ります。</p>
       </li>
       <li class="top-work">
         <picture>
-          <source type="image/webp" srcset="assets/illust/laptop-2.webp 540w, assets/illust/laptop-2-2x.webp 1080w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px">
-          <img src="assets/illust/laptop-2.png" srcset="assets/illust/laptop-2.png 540w, assets/illust/laptop-2-2x.png 1080w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px" width="540" height="364" alt="" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-2.webp 540w, assets/illust/laptop-2-2x.webp 1080w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px">
+          <img src="assets/illust/laptop-2.png" srcset="assets/illust/laptop-2.png 540w, assets/illust/laptop-2-2x.png 1080w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px" width="540" height="364" alt="" loading="lazy" decoding="async">
         </picture>
         <h3>資金繰り<wbr>管理<wbr>ツール</h3>
         <p>会計ソフトとつなぎ、資金繰りの予測と損益分岐点を見えるようにしました。</p>
       </li>
       <li class="top-work">
         <picture>
-          <source type="image/webp" srcset="assets/illust/laptop-3.webp 515w, assets/illust/laptop-3-2x.webp 1030w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px">
-          <img src="assets/illust/laptop-3.png" srcset="assets/illust/laptop-3.png 515w, assets/illust/laptop-3-2x.png 1030w" sizes="(max-width: 900px) min(100vw - 36px, 420px), 340px" width="515" height="348" alt="" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="assets/illust/laptop-3.webp 515w, assets/illust/laptop-3-2x.webp 1030w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px">
+          <img src="assets/illust/laptop-3.png" srcset="assets/illust/laptop-3.png 515w, assets/illust/laptop-3-2x.png 1030w" sizes="(max-width: 900px) clamp(112px, 34vw, 200px), 340px" width="515" height="348" alt="" loading="lazy" decoding="async">
         </picture>
         <h3>工数・<wbr>予算<wbr>管理<wbr>ツール</h3>
         <p>工数と単価を入力すると、予算とスケジュールを自動で作ります。</p>
