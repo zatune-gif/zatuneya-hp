@@ -49,6 +49,7 @@
   - 同じ行き先のボタンを1画面（スマホ・PCとも）以内に2つ置かない。PCで横に並ぶ要素（追従する料金ボックス等）はスマホで縦に積まれると連続しやすいので、画面幅ごとに確認する（2026-10-11 ユーザー指摘）
 - 下層ページのファーストビューは共通部品`.sub-hero`（左揃え：パンくず→英字eyebrow→h1→リード→区切り線）を使う。404・thank-youのみ中央揃え（2026-10-10 ユーザー決定）。サービス2ページは`.sub-hero--art`＋`.sub-hero__art`で右側に`assets/illust/`の絵を置く（写真の斜めパネル`.sub-hero--photo`は`service-banso.html`だけが使う。2026-12-29）。代表の絵は`assets/illust/portrait`、丸い顔は`face.jpg`に統一。works・voices・newsはカンプに合わせ、パンくずと英字eyebrowなしの見出しにする（2026-12-28）。voices・newsは準備中の間`noindex`・sitemap対象外。掲載を始めるときに`noindex`を外してsitemapへ足す。
 - 要素の大きさ・色の強さは中身の情報量に見合わせる。2〜3行の結論に、大きなアイコン・一面の強い色・大きな余白のパネルを使わない（使うなら画像など情報を伴わせる）（2026-10-10 ユーザー指摘）。
+- スマホ幅のパソコンの絵（`laptop-*`）は画面幅いっぱいにしない（2026-12-29 オーナー指摘「大きすぎない？」「空白が気になります」）。トップの開発実績は幅の約3分の1で、480px以下は横に並べるのを見出しだけにし、説明文は絵の下に全幅で置く（長い文を横に置くと、絵の下と文の右に空白が残る）。`works.html`は600px以下で240px（技術別は200px）、`service-order.html`は960px以下で220〜360px。大きさを変えたら`<picture>`の`sizes`も合わせる。
 - `<button>`はiOS Safariで中身が中央寄せになる。メニュー等で左揃えにしたいときは`justify-content`と`text-align`を明示する（2026-10-10 ユーザー指摘）。
 - 共通部品（`.btn`・`.btn-primary`・`.btn-outline`・フォーカスリング・`.sec-head`・`.cv-*`・ヘッダー／フッター／追従バナーの文字設定）の正本は`style.css`。各ページの`<style>`に同じ定義を再び書かない。ボタンは`white-space:nowrap`にしない（長い文言が枠からはみ出す）（2026-10-10 総チェック）。
 - 日本語の折り返し：`overflow-wrap:anywhere`と`word-break:keep-all`の併用は「。」「？」だけが次行に落ちるため使わない。`line-break:strict`＋`word-break:normal`＋`text-wrap:pretty`／`balance`を使う（`style.css`末尾に全体設定あり）。
@@ -72,7 +73,7 @@
 - はみ出しは横スクロールだけでなく、要素単位（`scrollWidth > clientWidth`）・句読点だけの行・見出しの単語途中の改行も調べる。実機フォントは幅が広いので、文字1.15倍の条件とWebKitでも確認する。
 - HTML/CSS/JavaScript/assetsを変更した場合は、Playwrightで375px、768px、1280pxを確認し、表示崩れと横スクロールがないことを確認する。
 - 内部リンク、canonical、sitemap、著作権年、メタタグ、OGPを確認する。
-- axe等によるアクセシビリティ確認を行う。Lighthouseは`index.html`と変更ページをモバイル／デスクトップで測定し、Performance、Accessibility、Best Practices、SEOを各90以上とする。レイアウト・ナビゲーション変更時はChromium、Firefox、WebKitで確認し、その他の変更はChromiumを必須とする。
+- axe等によるアクセシビリティ確認を行う。Lighthouseは`index.html`と変更ページをモバイル／デスクトップで測定し、Performance、Accessibility、Best Practices、SEOを各90以上とする。測定は通常のChromeで行う（Playwright付属のChromiumでは、ページと関係のない待ち時間が加わりPerformanceが70前後に下がることがある。2026-12-29確認）。レイアウト・ナビゲーション変更時はChromium、Firefox、WebKitで確認し、その他の変更はChromiumを必須とする。
 - `git diff --check`を実行し、変更対象が依頼範囲内であることを確認する。
 - `AGENTS.md`や`CLAUDE.md`だけの変更ではサイト表示検証は不要。
 - 完了前に設計判断と次回参照事項をObsidianへ記録する。
