@@ -133,6 +133,17 @@
   .top-profile .top-text{align-self:stretch}
   .top-profile .top-art{align-self:center;width:min(100%,310px)}
 }
+@media (max-width:480px){
+  .top .top-works{padding:40px 0}
+  .top-works ul{margin-top:24px}
+  .top-work{grid-template-rows:auto auto;align-items:center}
+  .top-work picture{grid-row:1}
+  .top-work picture img{display:block}
+  .top .top-work p{grid-column:1/-1;margin-top:12px}
+}
+@media (min-width:360px) and (max-width:480px){
+  .top .top-work p{text-wrap:wrap}
+}
 </style>
 <script type="application/ld+json">
 {
