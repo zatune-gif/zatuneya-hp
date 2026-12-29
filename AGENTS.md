@@ -57,6 +57,7 @@
 - 写真は表示幅の2倍以上の実ピクセルを用意し、`<picture>`でWebP＋JPEGを1x/2xの`srcset`で配信する。ファーストビューの画像は`fetchpriority="high"`、それ以外は`loading="lazy"`、いずれも`decoding="async"`。低解像度の写真はReal-ESRGAN（realesrgan-x4plus）で4倍にしてから使う。コードから参照のない画像は残さない（OGP・favicon・`index-v2`／`v2/`が参照するものを除く）。
 - Webフォントは自サイト配信（`assets/fonts/NotoSansJP-VF.woff2`・`Roboto-VF.woff2`は可変フォント・太さ400〜900、`ZenMaruGothic-Bold.woff2`は700のみ。いずれもサイトで使う文字だけに絞ったサブセット）。`@font-face`は`style.css`冒頭に集約し、Google Fontsの`<link>`・preconnectは使わない（2026-10-10）。新しいページでも`<head>`にZen Maru GothicとNoto Sans JPの2本の`<link rel="preload" as="font" type="font/woff2" crossorigin>`（相対パス）を入れ、Robotoはpreloadせず、Google Fontsは足さない（2026-12-28 オーナー決定）。使うウェイトは400/500/700/900。600・800は可変フォントでそのまま描画され、従来（700・900に寄っていた）と見た目が変わるので使わない。
 - **文言を追加・変更したら、`python tools/build-fonts.py`（要 `pip install fonttools brotli`）でフォントを再生成し、`node tools/check-fonts.mjs --browsers=chromium,webkit`で欠字0件を確認する。** 再生成したフォント・`assets/fonts/charset.txt`も一緒にコミットする。欠字があると、その文字だけ端末の代替フォントで表示される。原本フォントは`tools/.font-cache/`（git管理外）に固定コミットから取得しSHA-256を検証する。常用漢字2136字まで入れたいときは`--jouyou`（約+400KBになるため既定では入れない）。フォントのライセンス（SIL OFL）は`assets/fonts/OFL-*.txt`。
+- 料金の正本は`prices.html`（2026-12-29 オーナー指示で下層ページに追加）。サービスのメニューとフッターの「サービス」列から行く。診断ツール側の`prices.html`はここへ移動するだけのページ。料金・条件を変えたら`service-management.html`・`tokusho.html`も同時に直す。トップには金額を出さない。
 - `service-banso.html`は孤立ページのため`noindex`（sitemap・内部リンクに入れない）。
 - 書体（2026-12-28 オーナー決定）：見出し・社名・ボタン＝Zen Maru Gothic 700、本文＝Noto Sans JP。見出しに600・800・900を指定しない（700しかないため）。Robotoは下層ページの英字ラベル・金額だけに使う。
 - 絵文字アイコンは禁止し、SVGモノラインを使う。
