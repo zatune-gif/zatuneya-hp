@@ -93,7 +93,6 @@ body {
   overflow-x: hidden;
 }
 
-
 .nw { white-space: nowrap; }
 
 /* 下層ページのファーストビューのボタン列 */
@@ -122,8 +121,6 @@ body {
    漏れ込み、モバイル幅でTOGETHER帯が異常に縦長になるバグの原因だったため padding を削除した。 */
 .band { position: relative; overflow: hidden; }
 .container { max-width: 920px; margin: 0 auto; text-align: center; position: relative; }
-.section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; color: var(--heading); line-height: 1.25; letter-spacing: -0.01em; margin: 12px 0 0; }
-@media (max-width: 640px) { .section-title { font-size: clamp(1.4rem, 5vw, 1.8rem); } }
 .section-lead { font-size: 15px; color: var(--text); line-height: 1.9; max-width: 680px; margin: 16px auto 0; }
 
 /* ── お悩み ── */
@@ -131,13 +128,6 @@ body {
 @media (max-width: 640px) { .worry-grid { grid-template-columns: 1fr; } }
 
 /* ── サービスカード（1b） ── */
-.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
-@media (max-width: 760px) { .service-grid { grid-template-columns: 1fr; } }
-.service-card {
-  background: var(--card-tint); border: 1px solid var(--card-line); border-radius: var(--r-card);
-  padding: 0 0 32px; overflow: hidden;
-  display: flex; flex-direction: column;
-}
 
 /* ── 料金 ── */
 
@@ -173,11 +163,9 @@ body {
 .cv-foot { position: relative; font-size: 14px; line-height: 1.6; color: var(--sub-text); margin-top: 24px; }
 .cv-foot a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
 .cv-foot a:hover { text-decoration: underline; }
-.cv-foot a, .contact-mail a { display: inline-block; padding: 4px 0; } /* 文中リンクでも押せる高さを24px以上に */
+.cv-foot a { display: inline-block; padding: 4px 0; } /* 文中リンクでも押せる高さを24px以上に */
 
 /* ── 無料ツール ── */
-.tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; text-align: left; }
-@media (max-width: 640px) { .tool-grid { grid-template-columns: 1fr; } }
 .tool-card {
   display: block; text-decoration: none;
   background: var(--card-tint); border: 1px solid var(--card-line); border-radius: var(--r-card);
@@ -600,11 +588,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 .breadcrumb-sep { color: var(--sub-text); font-size: 12px; }
 
 /* ── E. 新規ページ用の追加スタイル ── */
-.page-hero {
-  padding: 80px 24px;
-  text-align: center;
-  background: var(--bg);
-}
 
 .page-hero__title {
   font-size: clamp(26px, 4vw, 40px);
@@ -641,7 +624,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 .faq-item {
   border-bottom: 1px solid var(--card-line);
 }
-
 
 .faq-item p {
   padding: 0 0 20px 0;
@@ -691,20 +673,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 
 .section-padded {
   padding: 64px 24px;
-}
-
-.section-cta {
-  text-align: center;
-  margin-top: 48px;
-  padding-top: 32px;
-}
-
-.section-cta p {
-  font-size: 15px;
-  color: var(--text);
-  margin-bottom: 20px;
-  letter-spacing: 0.02em;
-  line-height: 1.8;
 }
 
 /* btn--primary（BEMスタイルのボタン。色は .btn-fill と同じ指定） */
@@ -780,11 +748,9 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 /* 3次リンク（テキストリンク） */
 
 /* ── 2. カードホバーエフェクト（style.css 内のカードクラス） ── */
-.service-card,
 .card {
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.service-card:hover,
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
@@ -877,7 +843,6 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
   background: linear-gradient(165deg, #fff 0%, #fff 40%, var(--bg) 78%, var(--teal-soft2) 100%);
 }
 .hero-diagonal > .container { position: relative; z-index: 1; }
-
 
 /* 斜めカット写真パネル（サービス詳細ヒーロー右側）。960px以下はヒーロー下部の斜め帯に切り替え */
 .hero-photo-panel {
@@ -999,7 +964,7 @@ td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
 /* ── 7. 下層ページ共通ヒーロー（左揃えの型）
    対象：service-management / service-order / service-banso / works / faq / profile / contact / privacy / tokusho
    並び：パンくず → 英大文字の小見出し → h1 → リード文 → 区切り線 →（ページ固有の要素）
-   ※ 404.html・thank-you.html は状態表示ページのため中央揃えのまま（.page-hero を使う。ここでは触らない） ── */
+   ※ 404.html・thank-you.html は状態表示ページのため中央揃えのまま（ここでは触らない） ── */
 :root { --hero-pt: 64px; --hero-pb: 32px; --hero-gutter: 32px; --hero-measure: 640px; }
 @media (max-width: 680px) { :root { --hero-pt: 40px; --hero-pb: 24px; --hero-gutter: 20px; } }
 .sub-hero { padding: var(--hero-pt) 0 0; text-align: left; }
